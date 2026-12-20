@@ -7,7 +7,7 @@
   <!-- iOS Web App (PWA) Fullscreen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TETRIS">
   <meta name="theme-color" id="meta-theme-color" content="#101638">
   <title>TETRIS</title>
@@ -58,10 +58,10 @@
       --c-red-1: #fda4af;    --c-red-2: #f43f5e;    --c-red-d: #be123c;
       --c-orange-1: #fdba74; --c-orange-2: #f97316; --c-orange-d: #c2410c;
 
-      /* Clears iOS 26/27 progressive status-bar blur on Dynamic Island / notch */
-      --safe-top-pad: max(12px, calc(env(safe-area-inset-top, 0px) * 1.56));
+      /* Clears Dynamic Island / notch & iOS 26 status bar without wasting vertical space */
+      --safe-top-pad: max(12px, calc(env(safe-area-inset-top, 0px) + 12px));
       /* Raises bottom panels (tray, boosters, and menu quick buttons) comfortably above home bar */
-      --safe-bottom-pad: max(38px, calc(env(safe-area-inset-bottom, 0px) + 18px));
+      --safe-bottom-pad: max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px));
     }
 
     /* Oak Timber Theme (Sole Wood Theme with Realistic Plank & Grain Texture) */
@@ -312,7 +312,9 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
+      position: relative;
       background-color: var(--bg-bottom);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -320,6 +322,22 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+    }
+
+    /* Fix iOS standalone PWA bug where 100% / 100dvh launches one status-bar short & clips bottom UI */
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      html, body {
+        height: 100vh;
+      }
+    }
+
+    html.is-standalone,
+    html.is-standalone body {
+      height: 100vh;
+    }
+
+    html.is-standalone {
+      --safe-top-pad: max(18px, calc(env(safe-area-inset-top, 0px) + 12px));
     }
 
     button, input, textarea, label {
@@ -333,7 +351,7 @@
     /* Solid full-bleed background prevents white bottom bar on iOS */
     .app-bg {
       position: fixed;
-      inset: -80px;
+      inset: -120px;
       z-index: 0;
       background: var(--app-bg);
       pointer-events: none;
@@ -369,8 +387,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: env(safe-area-inset-top, 0px);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 80%, transparent 100%);
+      height: calc(env(safe-area-inset-top, 0px) + 12px);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 78%, transparent 100%);
       z-index: 60;
       pointer-events: none;
     }
@@ -715,9 +733,9 @@
     /* =====================================================================
        6. MAIN GAME SCREEN
        ===================================================================== */
+    /* Normal-flow root container avoids iOS fixed-layer hit-test drift & bottom clipping */
     .app {
-      position: fixed;
-      inset: 0;
+      position: relative;
       z-index: 3;
       display: flex;
       flex-direction: column;
@@ -725,14 +743,15 @@
       justify-content: space-between;
       width: 100%;
       max-width: 540px;
+      height: 100%;
+      min-height: 0;
       margin: 0 auto;
-      overflow: hidden;
       padding:
         var(--safe-top-pad)
-        max(8px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-right, 0px))
         var(--safe-bottom-pad)
-        max(8px, env(safe-area-inset-left));
-      gap: 5px;
+        max(8px, env(safe-area-inset-left, 0px));
+      gap: 6px;
     }
 
     /* Hide game screen completely while Main Menu is open */
@@ -766,18 +785,25 @@
       border: none;
       background: transparent;
       padding: 0;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
+      cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.14s ease;
+      border-radius: 50%;
+      transition: transform 0.12s ease;
     }
 
     .game-account-btn:active { transform: scale(0.92); }
-    .game-account-btn .avatar-ring { width: 42px; height: 42px; }
-    .game-account-btn .avatar-inner { font-size: 19px; }
+
+    .game-account-btn .avatar-ring {
+      width: 40px;
+      height: 40px;
+    }
+
+    .game-account-btn .avatar-inner {
+      font-size: 19px;
+    }
 
     .score-group {
       display: flex;
@@ -1084,9 +1110,9 @@
       box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
     }
 
-    /* Board Area (maximized space for 8x8 grid) */
+    /* Board Area (flex-basis 0% guarantees it yields space so bottom controls never clip) */
     .board-area {
-      flex: 1 1 auto;
+      flex: 1 1 0%;
       width: 100%;
       min-height: 0;
       display: flex;
@@ -1225,10 +1251,13 @@
 
     /* Tray & Boosters */
     .booster-wrap {
+      position: relative;
+      z-index: 5;
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 7px;
+      padding-bottom: 2px;
       flex-shrink: 0;
     }
 
@@ -1280,14 +1309,14 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
+      flex-shrink: 0;
     }
 
     .booster-btn {
-      height: 40px;
-      min-height: 40px;
-      max-height: 40px;
+      height: 42px;
+      min-height: 42px;
       min-width: 0;
-      overflow: hidden;
+      flex-shrink: 0;
       border-radius: 13px;
       border: 1px solid var(--panel-border);
       background: var(--panel);
@@ -1385,19 +1414,21 @@
     /* =====================================================================
        7. MAIN MENU OVERLAY
        ===================================================================== */
+    /* Normal-flow menu overlay prevents iOS fixed-position touch offset */
     .main-menu {
-      position: fixed;
-      inset: 0;
+      position: relative;
       z-index: 40;
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding:
         var(--safe-top-pad)
-        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-right, 0px))
         var(--safe-bottom-pad)
-        max(16px, env(safe-area-inset-left));
+        max(16px, env(safe-area-inset-left, 0px));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       background: transparent;
@@ -1407,6 +1438,7 @@
       width: 100%;
       max-width: 440px;
       min-height: 100%;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2754,9 +2786,9 @@
       .app {
         padding:
           var(--safe-top-pad)
-          max(6px, env(safe-area-inset-right))
+          max(6px, env(safe-area-inset-right, 0px))
           var(--safe-bottom-pad)
-          max(6px, env(safe-area-inset-left));
+          max(6px, env(safe-area-inset-left, 0px));
         gap: 4px;
       }
       .header-top { gap: 4px; }
@@ -2786,12 +2818,13 @@
 
     @media (max-height: 690px) {
       :root {
-        --safe-bottom-pad: max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+        --safe-bottom-pad: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
       }
       .score-hero { margin-top: 2px; }
       .score-hero-value { font-size: 30px; }
       .mode-hud { height: 22px; min-height: 22px; max-height: 22px; flex: 0 0 22px; }
       .tray-slot { height: 72px; min-height: 72px; max-height: 72px; }
+      .booster-btn { height: 38px; min-height: 38px; }
       .menu-center { gap: 11px; }
       .brand-emblem { width: 58px; height: 58px; }
       .menu-logo { font-size: 34px; }
@@ -5297,6 +5330,7 @@
         btnNextLevel.textContent = tr.nextLevel;
         btnGoRestart.textContent = tr.playAgain;
         btnGoHome.textContent = tr.toMenu;
+        newRecordBadge.textContent = tr.newRecord;
         reviveTitleEl.textContent = tr.reviveTitle;
         btnReviveDecline.textContent = tr.reviveDecline;
 
@@ -6475,51 +6509,80 @@
           playLevelUp();
           enqueueMilestoneChests(beforeLvl, afterLvl);
         }
-        persistSave();
 
-        goScoreVal.textContent = score;
+        persistSave();
+        updateHeaderStats();
+        syncMenuIndicators();
+
+        goScoreVal.textContent = formatStatNum(score);
         newRecordBadge.textContent = tr.newRecord;
         newRecordBadge.classList.toggle('hidden', !isNewRecord);
         goXpPill.textContent = `+${xpGain} XP`;
         goCoinsPill.textContent = `+${coinsGain} 🪙`;
         renderLevelCardInto(goLevelCard, beforeXp, saveData.xp);
         updateGoChestButton();
-
-        updateHeaderStats();
-        syncMenuIndicators();
         openModal(gameOverModal);
       }
 
       /* ===================================================================
-         12. MODAL HELPERS & RENDERERS
+         12. MODAL MANAGEMENT & VIEWS
          =================================================================== */
+      /* Prevent iOS 26 keyboard/viewport offset from shifting visual UI away from hit targets */
+      function isEditableFocused() {
+        const el = document.activeElement;
+        if (!el) return false;
+        const tag = el.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+      }
+
+      function resetViewportScroll() {
+        if (isEditableFocused()) return;
+        try {
+          if (window.scrollX !== 0 || window.scrollY !== 0) {
+            window.scrollTo(0, 0);
+          }
+          if (document.documentElement.scrollTop !== 0 || document.documentElement.scrollLeft !== 0) {
+            document.documentElement.scrollTop = 0;
+            document.documentElement.scrollLeft = 0;
+          }
+          if (document.body && (document.body.scrollTop !== 0 || document.body.scrollLeft !== 0)) {
+            document.body.scrollTop = 0;
+            document.body.scrollLeft = 0;
+          }
+        } catch (_) { /* ignore */ }
+      }
+
+      function detectStandaloneMode() {
+        try {
+          const isStandalone = window.navigator.standalone === true ||
+            (window.matchMedia && (
+              window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: fullscreen)').matches
+            ));
+          document.documentElement.classList.toggle('is-standalone', Boolean(isStandalone));
+        } catch (_) { /* ignore */ }
+      }
+
       function isAnyModalOpen() {
-        return !mainMenuEl.classList.contains('hidden') ||
-          !modesModal.classList.contains('hidden') ||
-          !shopModal.classList.contains('hidden') ||
-          !achModal.classList.contains('hidden') ||
-          !questsModal.classList.contains('hidden') ||
-          !accountModal.classList.contains('hidden') ||
-          !settingsModal.classList.contains('hidden') ||
-          !confirmModal.classList.contains('hidden') ||
-          !reviveModal.classList.contains('hidden') ||
-          !chestModal.classList.contains('hidden') ||
-          !gameOverModal.classList.contains('hidden');
+        return [modesModal, shopModal, achModal, questsModal, accountModal, settingsModal, confirmModal, reviveModal, chestModal, gameOverModal]
+          .some((m) => m && !m.classList.contains('hidden'));
       }
 
       function openModal(el) {
-        activeBooster = null;
-        clearHoverTargets();
-        updateHeaderStats();
+        if (!el) return;
         el.classList.remove('hidden');
+        resetViewportScroll();
       }
 
       function closeModal(el) {
+        if (!el) return;
         el.classList.add('hidden');
+        resetViewportScroll();
       }
 
       function closeAllModals() {
         [modesModal, shopModal, achModal, questsModal, accountModal, settingsModal, confirmModal, reviveModal, chestModal, gameOverModal].forEach((m) => m.classList.add('hidden'));
+        resetViewportScroll();
       }
 
       function showMainMenu() {
@@ -6531,11 +6594,13 @@
         syncMenuIndicators();
         if (appEl) appEl.classList.add('menu-open');
         mainMenuEl.classList.remove('hidden');
+        resetViewportScroll();
       }
 
       function hideMainMenu() {
         mainMenuEl.classList.add('hidden');
         if (appEl) appEl.classList.remove('menu-open');
+        resetViewportScroll();
         requestAnimationFrame(() => resizeBoard(true));
       }
 
@@ -7688,21 +7753,53 @@
             saveActiveRun();
             stopMusic();
           } else {
+            resetViewportScroll();
+            resizeFxCanvas();
+            resizeBoard(true);
             syncMusicPlayback();
           }
+        });
+        window.addEventListener('pageshow', () => {
+          detectStandaloneMode();
+          resetViewportScroll();
+          resizeFxCanvas();
+          resizeBoard(true);
         });
         window.addEventListener('pagehide', () => {
           saveActiveRun();
           stopMusic();
         });
+        // Snap viewport back after iOS keyboard dismissal so touch hitboxes stay 1:1 with visuals
+        document.addEventListener('focusout', (e) => {
+          const target = e.target;
+          if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+            resetViewportScroll();
+            setTimeout(() => { resetViewportScroll(); resizeFxCanvas(); resizeBoard(false); }, 80);
+            setTimeout(() => { resetViewportScroll(); resizeFxCanvas(); resizeBoard(true); }, 320);
+          }
+        });
         // Unlock Web Audio & start background music on first user gesture (required on iOS Safari)
         window.addEventListener('pointerdown', unlockAudioAndMusic, { passive: true });
 
-        // Resize & iOS pinch-zoom prevention
-        window.addEventListener('resize', () => {
+        // Resize, visualViewport & iOS pinch-zoom prevention
+        const onViewportChange = () => {
+          resetViewportScroll();
           resizeFxCanvas();
           resizeBoard(true);
+        };
+        window.addEventListener('resize', onViewportChange);
+        window.addEventListener('orientationchange', () => {
+          setTimeout(onViewportChange, 120);
+          setTimeout(onViewportChange, 400);
         });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', () => {
+            if (!isEditableFocused()) onViewportChange();
+          });
+          window.visualViewport.addEventListener('scroll', () => {
+            if (!isEditableFocused()) resetViewportScroll();
+          });
+        }
         document.addEventListener('gesturestart', (e) => {
           e.preventDefault();
         });
@@ -7713,6 +7810,7 @@
          =================================================================== */
       function bootstrap() {
         try {
+          detectStandaloneMode();
           loadAccounts();
           loadActiveSave();
           initBoardCells();
@@ -7721,17 +7819,23 @@
           setupIosPwaAssets();
           bindEvents();
           applyLanguage();
+          resetViewportScroll();
           resizeFxCanvas();
           resizeBoard(true);
           renderBoard();
           refillTray();
           showMainMenu();
+          // Re-measure after iOS standalone PWA finishes expanding portrait viewport
+          setTimeout(() => { resetViewportScroll(); resizeFxCanvas(); resizeBoard(true); }, 350);
+          setTimeout(() => { resetViewportScroll(); resizeFxCanvas(); resizeBoard(true); }, 950);
         } catch (err) {
           console.error('Bootstrap error:', err);
         }
       }
 
       window.addEventListener('load', () => {
+        detectStandaloneMode();
+        resetViewportScroll();
         resizeFxCanvas();
         resizeBoard(true);
       });
