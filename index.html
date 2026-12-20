@@ -724,15 +724,15 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       overflow: hidden;
       padding:
         var(--safe-top-pad)
-        max(12px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-right))
         var(--safe-bottom-pad)
-        max(12px, env(safe-area-inset-left));
-      gap: 6px;
+        max(8px, env(safe-area-inset-left));
+      gap: 5px;
     }
 
     /* Hide game screen completely while Main Menu is open */
@@ -744,7 +744,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -927,8 +927,8 @@
       align-items: center;
       justify-content: center;
       gap: 1px;
-      margin-top: 8px;
-      padding: 2px 0 0;
+      margin-top: 4px;
+      padding: 0;
       flex-shrink: 0;
     }
 
@@ -1009,14 +1009,6 @@
       border-color: rgba(244, 63, 94, 0.72);
     }
 
-    html[data-theme="light"] .booster-hint,
-    html[data-theme="pastel"] .booster-hint,
-    html[data-theme="marble"] .booster-hint {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(225, 29, 72, 0.45);
-      color: #881337;
-    }
-
     .combo-badge {
       padding: 3px 11px;
       border-radius: 999px;
@@ -1092,7 +1084,7 @@
       box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
     }
 
-    /* Board Area */
+    /* Board Area (maximized space for 8x8 grid) */
     .board-area {
       flex: 1 1 auto;
       width: 100%;
@@ -1100,12 +1092,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 2px 0;
+      overflow: visible;
     }
 
     .board-frame {
-      padding: 7px;
-      border-radius: 18px;
+      padding: 5px;
+      border-radius: 17px;
       background: var(--board-bg);
       border: 2px solid var(--board-border);
       box-shadow: var(--shadow-card);
@@ -1133,7 +1126,7 @@
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       grid-template-rows: repeat(8, 1fr);
-      gap: 4px;
+      gap: 3px;
       touch-action: none;
     }
 
@@ -1237,37 +1230,6 @@
       flex-direction: column;
       gap: 7px;
       flex-shrink: 0;
-    }
-
-    /* Strictly locked height and pure opacity fade prevent any screen/text jump */
-    .booster-hint {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 36px;
-      min-height: 36px;
-      max-height: 36px;
-      flex: 0 0 36px;
-      overflow: hidden;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 800;
-      line-height: 1.15;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background: rgba(244, 63, 94, 0.22);
-      border: 1px solid rgba(251, 113, 133, 0.55);
-      color: #ffe4e6;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.14s ease, visibility 0.14s ease;
-    }
-
-    .booster-hint.visible {
-      opacity: 1;
-      visibility: visible;
     }
 
     .tray {
@@ -2792,10 +2754,10 @@
       .app {
         padding:
           var(--safe-top-pad)
-          max(8px, env(safe-area-inset-right))
+          max(6px, env(safe-area-inset-right))
           var(--safe-bottom-pad)
-          max(8px, env(safe-area-inset-left));
-        gap: 5px;
+          max(6px, env(safe-area-inset-left));
+        gap: 4px;
       }
       .header-top { gap: 4px; }
       .stat-pill { min-width: 62px; padding: 3px 8px; }
@@ -2820,7 +2782,6 @@
       .mode-hud-pill,
       .combo-badge,
       .fever-badge { padding: 2px 8px; font-size: 10px; }
-      .booster-hint { font-size: 10.5px; padding: 3px 8px; }
     }
 
     @media (max-height: 690px) {
@@ -2830,7 +2791,6 @@
       .score-hero { margin-top: 2px; }
       .score-hero-value { font-size: 30px; }
       .mode-hud { height: 22px; min-height: 22px; max-height: 22px; flex: 0 0 22px; }
-      .booster-hint { height: 32px; min-height: 32px; max-height: 32px; flex: 0 0 32px; font-size: 10.5px; padding: 3px 8px; }
       .tray-slot { height: 72px; min-height: 72px; max-height: 72px; }
       .menu-center { gap: 11px; }
       .brand-emblem { width: 58px; height: 58px; }
@@ -2916,7 +2876,6 @@
     </main>
 
     <section class="booster-wrap">
-      <div id="booster-hint" class="booster-hint" aria-live="polite"></div>
       <div id="tray" class="tray">
         <div class="tray-slot empty" data-slot="0"></div>
         <div class="tray-slot empty" data-slot="1"></div>
@@ -3565,8 +3524,6 @@
           advWinTitle: (n) => `Рівень ${n} пройдено!`,
           advFailTitle: (n) => `Рівень ${n} не пройдено`,
           levelUpBadge: (n) => `+${n} РІВЕНЬ!`,
-          boosterHintHammer: '🔨 Натисни на будь-який блок, щоб розбити його',
-          boosterHintBomb: '💣 Натисни на поле, щоб підірвати зону 3×3',
           toastAch: 'Досягнення!',
           toastQuest: 'Завдання виконано!',
           toastLvl: 'Новий рівень!',
@@ -3716,8 +3673,6 @@
           advWinTitle: (n) => `Level ${n} Cleared!`,
           advFailTitle: (n) => `Level ${n} Failed`,
           levelUpBadge: (n) => `+${n} LEVEL!`,
-          boosterHintHammer: '🔨 Tap any block to smash it',
-          boosterHintBomb: '💣 Tap the board to blast a 3×3 area',
           toastAch: 'Achievement!',
           toastQuest: 'Quest Complete!',
           toastLvl: 'Level Up!',
@@ -3828,7 +3783,7 @@
 
       // UI state
       let cellPx = 42;
-      let boardGap = 4;
+      let boardGap = 3;
       let lastBoardExactSize = 0;
       let lastBoardGap = 0;
       let boardResizeObserver = null;
@@ -4111,7 +4066,6 @@
       const boardEl = document.getElementById('board');
       const trayEl = document.getElementById('tray');
       const traySlotEls = Array.from(trayEl.querySelectorAll('.tray-slot'));
-      const boosterHintEl = document.getElementById('booster-hint');
       const btnBoosterHammer = document.getElementById('btn-booster-hammer');
       const boosterHammerCount = document.getElementById('booster-hammer-count');
       const btnBoosterBomb = document.getElementById('btn-booster-bomb');
@@ -5381,10 +5335,11 @@
         const rect = boardArea.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
 
-        const availW = Math.max(120, Math.min(rect.width, 460) - 32);
-        const availH = Math.max(120, rect.height - 32);
+        const frameChrome = 14; // 5px padding + 2px border on each side
+        const availW = Math.max(120, Math.min(rect.width, 520) - frameChrome - 2);
+        const availH = Math.max(120, rect.height - frameChrome - 4);
         const side = Math.floor(Math.min(availW, availH));
-        const nextGap = side < 280 ? 3 : 4;
+        const nextGap = side < 380 ? 3 : 4;
         const nextCellPx = Math.max(14, Math.floor((side - nextGap * (GRID_SIZE - 1)) / GRID_SIZE));
         const exactSize = nextCellPx * GRID_SIZE + nextGap * (GRID_SIZE - 1);
 
@@ -5515,16 +5470,6 @@
 
         btnBoosterHammer.classList.toggle('active', activeBooster === 'hammer');
         btnBoosterBomb.classList.toggle('active', activeBooster === 'bomb');
-
-        if (activeBooster === 'hammer') {
-          boosterHintEl.textContent = t().boosterHintHammer;
-          boosterHintEl.classList.add('visible');
-        } else if (activeBooster === 'bomb') {
-          boosterHintEl.textContent = t().boosterHintBomb;
-          boosterHintEl.classList.add('visible');
-        } else {
-          boosterHintEl.classList.remove('visible');
-        }
 
         updateModeHud();
         updateMenuDots();
