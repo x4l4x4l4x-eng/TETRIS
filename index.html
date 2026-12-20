@@ -64,26 +64,54 @@
       --safe-bottom-pad: max(38px, calc(env(safe-area-inset-bottom, 0px) + 18px));
     }
 
-    /* Wood Theme */
-    html[data-theme="wood"] {
-      --bg-top: #3e2415;
-      --bg-bottom: #26150c;
+    /* Oak Timber Theme (Sole Wood Theme with Realistic Plank & Grain Texture) */
+    html[data-theme="timber"] {
+      --bg-top: #5e381c;
+      --bg-bottom: #331c0d;
       --app-bg:
-        radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 90%, rgba(120, 53, 15, 0.45) 0%, transparent 50%),
-        linear-gradient(165deg, #4b2b18 0%, #3a2012 52%, #24130a 100%);
-      --panel: rgba(58, 32, 18, 0.78);
-      --panel-strong: rgba(52, 28, 15, 0.94);
-      --panel-solid: rgba(84, 48, 26, 0.85);
-      --panel-border: rgba(253, 230, 138, 0.18);
-      --panel-border-strong: rgba(253, 230, 138, 0.3);
-      --text: #fef3c7;
-      --text-muted: #d6b68d;
-      --board-bg: rgba(34, 18, 9, 0.82);
-      --board-border: rgba(251, 191, 36, 0.24);
-      --cell-bg: rgba(255, 235, 200, 0.06);
-      --cell-border: rgba(255, 220, 170, 0.08);
-      --modal-bg: #351d10;
+        linear-gradient(180deg, rgba(44, 22, 8, 0.34) 0%, rgba(44, 22, 8, 0.14) 50%, rgba(28, 14, 5, 0.44) 100%),
+        repeating-linear-gradient(180deg, rgba(38, 18, 6, 0.38) 0px, rgba(38, 18, 6, 0.38) 2px, rgba(255, 224, 178, 0.09) 2px, rgba(255, 224, 178, 0.09) 3px, transparent 3px, transparent 74px),
+        repeating-radial-gradient(ellipse 140% 24px at 18% 28%, rgba(56, 28, 10, 0.16) 0px, rgba(56, 28, 10, 0.16) 2px, transparent 2px, transparent 9px),
+        repeating-radial-gradient(ellipse 150% 28px at 84% 72%, rgba(62, 32, 12, 0.14) 0px, rgba(62, 32, 12, 0.14) 2px, transparent 2px, transparent 11px),
+        repeating-linear-gradient(178deg, rgba(60, 30, 10, 0.11) 0px, rgba(255, 218, 168, 0.05) 3px, rgba(45, 22, 8, 0.08) 7px, transparent 11px, rgba(72, 36, 12, 0.12) 15px, transparent 21px),
+        linear-gradient(168deg, #8e5a31 0%, #7a4b26 48%, #543117 100%);
+      --panel: rgba(54, 29, 13, 0.78);
+      --panel-strong: rgba(46, 24, 10, 0.94);
+      --panel-solid: rgba(74, 41, 19, 0.88);
+      --panel-border: rgba(253, 224, 152, 0.24);
+      --panel-border-strong: rgba(253, 224, 152, 0.38);
+      --text: #fffbeb;
+      --text-muted: #e5c69b;
+      --gold: #fcd34d;
+      --accent: #f59e0b;
+      --board-bg: rgba(46, 24, 10, 0.86);
+      --board-border: rgba(217, 156, 86, 0.45);
+      --cell-bg: rgba(255, 232, 192, 0.075);
+      --cell-border: rgba(253, 224, 171, 0.11);
+      --modal-bg: #3b2010;
+    }
+
+    html[data-theme="timber"] .board-frame {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 220, 168, 0.05) 0px, rgba(38, 18, 6, 0.14) 5px, transparent 11px),
+        linear-gradient(155deg, rgba(78, 43, 19, 0.94), rgba(44, 23, 10, 0.96));
+      box-shadow:
+        inset 0 2px 4px rgba(255, 228, 184, 0.18),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45),
+        var(--shadow-card);
+    }
+
+    html[data-theme="timber"] .cell {
+      background:
+        repeating-linear-gradient(175deg, rgba(255, 226, 176, 0.04) 0px, rgba(255, 226, 176, 0.04) 2px, transparent 2px, transparent 7px),
+        rgba(28, 14, 5, 0.36);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.38);
+    }
+
+    html[data-theme="timber"] .tray {
+      background:
+        repeating-linear-gradient(180deg, rgba(255, 226, 178, 0.05) 0px, rgba(36, 16, 6, 0.15) 6px, transparent 13px),
+        rgba(56, 30, 13, 0.84);
     }
 
     /* Light Theme */
@@ -163,6 +191,112 @@
       --cell-bg: rgba(255, 255, 255, 0.035);
       --cell-border: rgba(148, 163, 184, 0.1);
       --modal-bg: #11092a;
+    }
+
+    /* Marble / Stone Theme (Light-gray Carrara stone board with mineral veins) */
+    html[data-theme="marble"] {
+      --bg-top: #e2e6ec;
+      --bg-bottom: #c8d0db;
+      --app-bg:
+        radial-gradient(circle at 20% 14%, rgba(255, 255, 255, 0.76) 0%, transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(148, 163, 184, 0.28) 0%, transparent 48%),
+        linear-gradient(128deg, transparent 14%, rgba(100, 116, 139, 0.17) 14.8%, transparent 15.8%, transparent 37%, rgba(71, 85, 105, 0.15) 37.6%, rgba(148, 163, 184, 0.09) 38.4%, transparent 39.5%, transparent 66%, rgba(100, 116, 139, 0.16) 66.6%, transparent 67.6%),
+        linear-gradient(146deg, transparent 23%, rgba(255, 255, 255, 0.65) 23.4%, transparent 24.3%, transparent 55%, rgba(71, 85, 105, 0.12) 55.6%, transparent 56.6%, transparent 82%, rgba(255, 255, 255, 0.58) 82.4%, transparent 83.4%),
+        linear-gradient(108deg, transparent 47%, rgba(51, 65, 85, 0.11) 47.4%, transparent 48.2%),
+        linear-gradient(162deg, #f3f5f8 0%, #e4e9f0 48%, #cfd7e2 100%);
+      --panel: rgba(255, 255, 255, 0.76);
+      --panel-strong: rgba(248, 250, 252, 0.94);
+      --panel-solid: rgba(235, 240, 246, 0.92);
+      --panel-border: rgba(51, 65, 85, 0.16);
+      --panel-border-strong: rgba(51, 65, 85, 0.3);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --gold: #b45309;
+      --accent: #334155;
+      --success: #047857;
+      --danger: #be123c;
+      --board-bg: rgba(226, 232, 240, 0.84);
+      --board-border: rgba(71, 85, 105, 0.36);
+      --cell-bg: rgba(51, 65, 85, 0.085);
+      --cell-border: rgba(71, 85, 105, 0.14);
+      --modal-bg: #eef2f6;
+      --modal-backdrop: rgba(15, 23, 42, 0.42);
+      --shadow-card: 0 12px 30px rgba(30, 41, 59, 0.16);
+    }
+
+    html[data-theme="marble"] .board-frame {
+      background:
+        linear-gradient(132deg, transparent 18%, rgba(71, 85, 105, 0.14) 19%, transparent 20.5%, transparent 62%, rgba(255, 255, 255, 0.55) 63%, transparent 64.5%),
+        linear-gradient(112deg, transparent 42%, rgba(51, 65, 85, 0.1) 43%, transparent 44%),
+        linear-gradient(155deg, rgba(241, 245, 249, 0.95), rgba(203, 213, 225, 0.92));
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 8px rgba(51, 65, 85, 0.2),
+        var(--shadow-card);
+    }
+
+    html[data-theme="marble"] .cell {
+      background:
+        linear-gradient(138deg, transparent 35%, rgba(255, 255, 255, 0.32) 48%, transparent 58%),
+        rgba(71, 85, 105, 0.09);
+      box-shadow: inset 0 1px 2px rgba(30, 41, 59, 0.14);
+    }
+
+    html[data-theme="marble"] .tray {
+      background:
+        linear-gradient(126deg, transparent 22%, rgba(71, 85, 105, 0.09) 23%, transparent 24.5%),
+        rgba(241, 245, 249, 0.82);
+    }
+
+    /* Frosted Glass Theme (Aurora neon mesh behind translucent frosted panes) */
+    html[data-theme="glass"] {
+      --bg-top: #10203e;
+      --bg-bottom: #0b162d;
+      --app-bg:
+        radial-gradient(circle at 16% 18%, rgba(56, 189, 248, 0.44) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(244, 114, 182, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 72% 82%, rgba(168, 85, 247, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 22% 86%, rgba(45, 212, 191, 0.32) 0%, transparent 42%),
+        linear-gradient(160deg, #0f1f3d 0%, #171e46 50%, #0b162d 100%);
+      --panel: rgba(255, 255, 255, 0.11);
+      --panel-strong: rgba(18, 28, 58, 0.88);
+      --panel-solid: rgba(255, 255, 255, 0.12);
+      --panel-border: rgba(255, 255, 255, 0.28);
+      --panel-border-strong: rgba(255, 255, 255, 0.44);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --gold: #fde047;
+      --accent: #67e8f9;
+      --board-bg: rgba(255, 255, 255, 0.08);
+      --board-border: rgba(255, 255, 255, 0.36);
+      --cell-bg: rgba(255, 255, 255, 0.065);
+      --cell-border: rgba(255, 255, 255, 0.14);
+      --modal-bg: #152142;
+      --modal-backdrop: rgba(6, 12, 28, 0.62);
+      --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="glass"] .board-frame {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.1) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+        0 16px 38px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="glass"] .cell {
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-theme="glass"] .tray {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--shadow-card);
     }
 
     /* =====================================================================
@@ -269,14 +403,14 @@
       overflow: hidden;
     }
 
-    .color-cyan   { --bc1: var(--c-cyan-1);   --bc2: var(--c-cyan-2);   --bcd: var(--c-cyan-d); }
-    .color-blue   { --bc1: var(--c-blue-1);   --bc2: var(--c-blue-2);   --bcd: var(--c-blue-d); }
-    .color-purple { --bc1: var(--c-purple-1); --bc2: var(--c-purple-2); --bcd: var(--c-purple-d); }
-    .color-pink   { --bc1: var(--c-pink-1);   --bc2: var(--c-pink-2);   --bcd: var(--c-pink-d); }
-    .color-amber  { --bc1: var(--c-amber-1);  --bc2: var(--c-amber-2);  --bcd: var(--c-amber-d); }
-    .color-green  { --bc1: var(--c-green-1);  --bc2: var(--c-green-2);  --bcd: var(--c-green-d); }
-    .color-red    { --bc1: var(--c-red-1);    --bc2: var(--c-red-2);    --bcd: var(--c-red-d); }
-    .color-orange { --bc1: var(--c-orange-1); --bc2: var(--c-orange-2); --bcd: var(--c-orange-d); }
+    .color-cyan   { --bc1: var(--c-cyan-1);   --bc2: var(--c-cyan-2);   --bcd: var(--c-cyan-d);   --bc-tint: rgba(6, 182, 212, 0.34);  --bc-glow: rgba(34, 211, 238, 0.56); }
+    .color-blue   { --bc1: var(--c-blue-1);   --bc2: var(--c-blue-2);   --bcd: var(--c-blue-d);   --bc-tint: rgba(59, 130, 246, 0.36); --bc-glow: rgba(96, 165, 250, 0.56); }
+    .color-purple { --bc1: var(--c-purple-1); --bc2: var(--c-purple-2); --bcd: var(--c-purple-d); --bc-tint: rgba(168, 85, 247, 0.36); --bc-glow: rgba(192, 132, 252, 0.58); }
+    .color-pink   { --bc1: var(--c-pink-1);   --bc2: var(--c-pink-2);   --bcd: var(--c-pink-d);   --bc-tint: rgba(236, 72, 153, 0.36); --bc-glow: rgba(244, 114, 182, 0.58); }
+    .color-amber  { --bc1: var(--c-amber-1);  --bc2: var(--c-amber-2);  --bcd: var(--c-amber-d);  --bc-tint: rgba(245, 158, 11, 0.36); --bc-glow: rgba(251, 191, 36, 0.58); }
+    .color-green  { --bc1: var(--c-green-1);  --bc2: var(--c-green-2);  --bcd: var(--c-green-d);  --bc-tint: rgba(34, 197, 94, 0.34);  --bc-glow: rgba(74, 222, 128, 0.56); }
+    .color-red    { --bc1: var(--c-red-1);    --bc2: var(--c-red-2);    --bcd: var(--c-red-d);    --bc-tint: rgba(244, 63, 94, 0.36);  --bc-glow: rgba(251, 113, 133, 0.58); }
+    .color-orange { --bc1: var(--c-orange-1); --bc2: var(--c-orange-2); --bcd: var(--c-orange-d); --bc-tint: rgba(249, 115, 22, 0.36); --bc-glow: rgba(251, 146, 60, 0.58); }
 
     /* Glossy skin (default) */
     .block-skin,
@@ -305,7 +439,7 @@
     }
 
     /* Crystal skin */
-    [data-skin="crystal"] .block-skin,
+    [data-skin="crystal"] .block-skin:not(.shop-mini-blk),
     .skin-preview-crystal .block-skin {
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%),
@@ -317,7 +451,7 @@
         0 0 8px var(--bc2);
     }
 
-    [data-skin="crystal"] .block-skin::after,
+    [data-skin="crystal"] .block-skin:not(.shop-mini-blk)::after,
     .skin-preview-crystal .block-skin::after {
       content: '';
       position: absolute;
@@ -333,7 +467,7 @@
     }
 
     /* Pixel 8-bit skin */
-    [data-skin="pixel"] .block-skin,
+    [data-skin="pixel"] .block-skin:not(.shop-mini-blk),
     .skin-preview-pixel .block-skin {
       border-radius: 2px;
       background: var(--bc2);
@@ -343,7 +477,7 @@
         inset -3px -3px 0 rgba(0, 0, 0, 0.28);
     }
 
-    [data-skin="pixel"] .block-skin::after,
+    [data-skin="pixel"] .block-skin:not(.shop-mini-blk)::after,
     .skin-preview-pixel .block-skin::after {
       content: '';
       position: absolute;
@@ -357,7 +491,7 @@
     }
 
     /* Neon Outline skin */
-    [data-skin="neon_outline"] .block-skin,
+    [data-skin="neon_outline"] .block-skin:not(.shop-mini-blk),
     .skin-preview-neon_outline .block-skin {
       background: rgba(7, 10, 28, 0.85);
       border: 2.5px solid var(--bc1);
@@ -367,7 +501,7 @@
         inset 0 0 8px var(--bc2);
     }
 
-    [data-skin="neon_outline"] .block-skin::after,
+    [data-skin="neon_outline"] .block-skin:not(.shop-mini-blk)::after,
     .skin-preview-neon_outline .block-skin::after {
       content: '';
       position: absolute;
@@ -380,6 +514,118 @@
       background: var(--bc1);
       opacity: 0.72;
       box-shadow: 0 0 6px var(--bc2);
+    }
+
+    /* Carved Wooden Blocks skin (all blocks share one uniform natural oak color) */
+    [data-skin="wood_block"] .block-skin:not(.shop-mini-blk),
+    .skin-preview-wood_block .block-skin {
+      --bc1: #e8bd84;
+      --bc2: #c48747;
+      --bcd: #7d4a1e;
+      border-radius: 6px;
+      background:
+        repeating-radial-gradient(ellipse 140% 55% at 22% 50%, rgba(62, 28, 8, 0.22) 0px, rgba(62, 28, 8, 0.22) 1.4px, transparent 1.4px, transparent 5px),
+        repeating-linear-gradient(
+          172deg,
+          rgba(255, 240, 208, 0.22) 0px,
+          rgba(255, 240, 208, 0.06) 2px,
+          rgba(56, 26, 6, 0.2) 3px,
+          transparent 5px,
+          rgba(70, 34, 10, 0.16) 7px,
+          transparent 9px
+        ),
+        linear-gradient(155deg, #e8bd84 0%, #c48747 58%, #7d4a1e 100%);
+      border: 1.5px solid rgba(48, 22, 6, 0.72);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 244, 218, 0.52),
+        inset 0 -3px 4px rgba(38, 17, 4, 0.46),
+        inset 2px 0 3px rgba(255, 232, 192, 0.22),
+        0 2px 5px rgba(0, 0, 0, 0.36);
+    }
+
+    [data-skin="wood_block"] .block-skin:not(.shop-mini-blk)::after,
+    .skin-preview-wood_block .block-skin::after {
+      content: '';
+      position: absolute;
+      inset: 12%;
+      top: 12%;
+      left: 12%;
+      right: 12%;
+      height: auto;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 238, 202, 0.24);
+      background:
+        radial-gradient(ellipse 38% 22% at 72% 64%, rgba(56, 26, 8, 0.22) 0%, rgba(56, 26, 8, 0.08) 65%, transparent 100%),
+        linear-gradient(180deg, rgba(255, 245, 220, 0.2) 0%, transparent 45%, rgba(40, 18, 5, 0.12) 100%);
+      pointer-events: none;
+    }
+
+    /* Carved Stone / Marble Blocks skin (uniform architectural granite & Carrara veins) */
+    [data-skin="stone_block"] .block-skin:not(.shop-mini-blk),
+    .skin-preview-stone_block .block-skin {
+      --bc1: #e2e8f0;
+      --bc2: #94a3b8;
+      --bcd: #475569;
+      border-radius: 5px;
+      background:
+        linear-gradient(126deg, transparent 22%, rgba(255, 255, 255, 0.55) 26%, transparent 32%, transparent 64%, rgba(30, 41, 59, 0.24) 68%, transparent 74%),
+        linear-gradient(152deg, transparent 42%, rgba(51, 65, 85, 0.18) 45%, transparent 50%),
+        radial-gradient(circle at 26% 74%, rgba(51, 65, 85, 0.22) 0%, transparent 14%),
+        radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.35) 0%, transparent 18%),
+        linear-gradient(155deg, #e2e8f0 0%, #9fb0c3 55%, #64748b 100%);
+      border: 1.5px solid rgba(51, 65, 85, 0.72);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.76),
+        inset 0 -3px 4px rgba(30, 41, 59, 0.42),
+        inset 2px 0 3px rgba(255, 255, 255, 0.36),
+        0 2px 5px rgba(15, 23, 42, 0.3);
+    }
+
+    [data-skin="stone_block"] .block-skin:not(.shop-mini-blk)::after,
+    .skin-preview-stone_block .block-skin::after {
+      content: '';
+      position: absolute;
+      inset: 12%;
+      top: 12%;
+      left: 12%;
+      right: 12%;
+      height: auto;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, transparent 48%, rgba(30, 41, 59, 0.16) 100%);
+      pointer-events: none;
+    }
+
+    /* Frosted Neon Glass skin (translucent colored glass tiles with soft highlights) */
+    [data-skin="glass_block"] .block-skin:not(.shop-mini-blk),
+    .skin-preview-glass_block .block-skin {
+      border-radius: 7px;
+      background:
+        linear-gradient(142deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.04) 100%),
+        var(--bc-tint, rgba(6, 182, 212, 0.34));
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 8px var(--bc-glow, rgba(34, 211, 238, 0.52)),
+        0 0 10px var(--bc-glow, rgba(34, 211, 238, 0.42)),
+        0 2px 6px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    [data-skin="glass_block"] .block-skin:not(.shop-mini-blk)::after,
+    .skin-preview-glass_block .block-skin::after {
+      content: '';
+      position: absolute;
+      inset: 8%;
+      top: 8%;
+      left: 8%;
+      right: 8%;
+      height: 38%;
+      border-radius: 5px;
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 58%, transparent 100%);
+      pointer-events: none;
     }
 
     /* =====================================================================
@@ -525,6 +771,7 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
+      touch-action: manipulation;
       transition: transform 0.14s ease;
     }
 
@@ -606,6 +853,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       transition: transform 0.12s ease, background 0.15s ease;
@@ -635,6 +883,7 @@
       background: var(--panel);
       border: 1px solid var(--panel-border);
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .xp-strip-lvl {
@@ -704,8 +953,9 @@
     }
 
     html[data-theme="light"] .score-hero-value,
-    html[data-theme="pastel"] .score-hero-value {
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+    html[data-theme="pastel"] .score-hero-value,
+    html[data-theme="marble"] .score-hero-value {
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     }
 
     .score-hero-value.bump { animation: heroBump 0.24s ease; }
@@ -725,7 +975,8 @@
       width: 100%;
       height: 26px;
       min-height: 26px;
-      flex-shrink: 0;
+      max-height: 26px;
+      flex: 0 0 26px;
       overflow: visible;
     }
 
@@ -736,17 +987,34 @@
       font-weight: 800;
       line-height: 1.25;
       white-space: nowrap;
+      color: var(--text);
       background: var(--panel);
       border: 1px solid var(--panel-border);
       font-variant-numeric: tabular-nums;
-      color: var(--text);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .mode-hud-pill.urgent {
-      color: #fecdd3;
-      border-color: rgba(244, 63, 94, 0.65);
-      background: rgba(190, 18, 60, 0.45);
-      animation: bombPulse 0.7s ease-in-out infinite alternate;
+      color: #ffe4e6;
+      background: rgba(244, 63, 94, 0.3);
+      border-color: rgba(251, 113, 133, 0.65);
+    }
+
+    html[data-theme="light"] .mode-hud-pill.urgent,
+    html[data-theme="pastel"] .mode-hud-pill.urgent,
+    html[data-theme="marble"] .mode-hud-pill.urgent {
+      color: #fff1f2;
+      background: rgba(190, 18, 60, 0.86);
+      border-color: rgba(244, 63, 94, 0.72);
+    }
+
+    html[data-theme="light"] .booster-hint,
+    html[data-theme="pastel"] .booster-hint,
+    html[data-theme="marble"] .booster-hint {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(225, 29, 72, 0.45);
+      color: #881337;
     }
 
     .combo-badge {
@@ -769,6 +1037,59 @@
       0%   { transform: scale(0.72); opacity: 0; }
       65%  { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Fever Mode HUD badge & neon pulsing board border (zero layout shift) */
+    .fever-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      color: #ffffff;
+      background: linear-gradient(90deg, #ec4899, #f97316, #eab308);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.7), 0 0 6px rgba(250, 204, 21, 0.55);
+      animation: feverBadgePulse 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes feverBadgePulse {
+      from { filter: brightness(1); box-shadow: 0 0 10px rgba(236, 72, 153, 0.65); }
+      to   { filter: brightness(1.22); box-shadow: 0 0 18px rgba(56, 189, 248, 0.9), 0 0 10px rgba(250, 204, 21, 0.85); }
+    }
+
+    .board-frame.fever-active {
+      border-color: #f472b6;
+      animation: feverNeonGlow 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes feverNeonGlow {
+      0% {
+        border-color: #f472b6;
+        box-shadow:
+          0 0 18px rgba(236, 72, 153, 0.7),
+          0 0 38px rgba(168, 85, 247, 0.45),
+          inset 0 0 16px rgba(236, 72, 153, 0.25);
+      }
+      50% {
+        border-color: #22d3ee;
+        box-shadow:
+          0 0 22px rgba(34, 211, 238, 0.78),
+          0 0 42px rgba(56, 189, 248, 0.45),
+          inset 0 0 18px rgba(34, 211, 238, 0.24);
+      }
+      100% {
+        border-color: #fde047;
+        box-shadow:
+          0 0 20px rgba(250, 204, 21, 0.78),
+          0 0 40px rgba(249, 115, 22, 0.48),
+          inset 0 0 16px rgba(250, 204, 21, 0.22);
+      }
+    }
+
+    .xp-strip.has-chest {
+      border-color: rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
     }
 
     /* Board Area */
@@ -801,6 +1122,13 @@
       80%      { transform: translate(3px, 2px); }
     }
 
+    /* Non-moving glow flash used for Bomb booster so the screen stays rock-steady */
+    .board-frame.booster-flash { animation: boosterFlash 0.32s ease; }
+    @keyframes boosterFlash {
+      0%   { border-color: rgba(251, 113, 133, 0.95); box-shadow: 0 0 22px rgba(244, 63, 94, 0.55), var(--shadow-card); }
+      100% { border-color: var(--board-border); box-shadow: var(--shadow-card); }
+    }
+
     .board {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -811,11 +1139,13 @@
 
     .cell {
       position: relative;
+      min-width: 0;
+      min-height: 0;
       border-radius: 7px;
       background: var(--cell-bg);
       border: 1px solid var(--cell-border);
       overflow: hidden;
-      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+      transition: background 0.1s ease, border-color 0.1s ease;
     }
 
     .cell.ghost {
@@ -909,20 +1239,40 @@
       flex-shrink: 0;
     }
 
+    /* Strictly locked height and pure opacity fade prevent any screen/text jump */
     .booster-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      flex: 0 0 36px;
+      overflow: hidden;
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 6px 12px;
+      line-height: 1.15;
+      padding: 4px 10px;
       border-radius: 12px;
       background: rgba(244, 63, 94, 0.22);
       border: 1px solid rgba(251, 113, 133, 0.55);
       color: #ffe4e6;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+
+    .booster-hint.visible {
+      opacity: 1;
+      visibility: visible;
     }
 
     .tray {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
       padding: 7px;
       border-radius: 18px;
@@ -935,6 +1285,10 @@
 
     .tray-slot {
       height: 82px;
+      min-height: 82px;
+      max-height: 82px;
+      min-width: 0;
+      overflow: hidden;
       border-radius: 13px;
       background: var(--cell-bg);
       border: 1px solid var(--cell-border);
@@ -962,12 +1316,16 @@
 
     .booster-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
 
     .booster-btn {
       height: 40px;
+      min-height: 40px;
+      max-height: 40px;
+      min-width: 0;
+      overflow: hidden;
       border-radius: 13px;
       border: 1px solid var(--panel-border);
       background: var(--panel);
@@ -979,17 +1337,18 @@
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .booster-btn:active:not(:disabled) { transform: scale(0.95); }
+    .booster-btn:active:not(:disabled) { transform: scale(0.97); }
     .booster-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .booster-btn.active {
       border-color: #fb7185;
       background: rgba(244, 63, 94, 0.28);
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.45);
     }
 
     .booster-count {
@@ -1044,6 +1403,16 @@
     .score-pop { font-size: 24px; color: #ffffff; }
     .praise    { font-size: 20px; color: #fde047; letter-spacing: 0.04em; }
     .time-pop  { font-size: 18px; color: #34d399; }
+    .coin-pop  { font-size: 19px; color: #fbbf24; }
+    .fever-pop {
+      font-size: 22px;
+      background: linear-gradient(90deg, #fde047, #f472b6, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(236, 72, 153, 0.75));
+      letter-spacing: 0.04em;
+    }
 
     @keyframes popFade {
       0%   { transform: translate(-50%, -20%) scale(0.7); opacity: 0; }
@@ -1102,6 +1471,7 @@
       background: var(--panel);
       color: var(--text);
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       max-width: 56%;
@@ -1224,6 +1594,7 @@
       border-radius: 22px;
       padding: 16px 20px;
       cursor: pointer;
+      touch-action: manipulation;
       color: #ffffff;
       background: linear-gradient(95deg, #22c55e 0%, #14b8a6 38%, #38bdf8 68%, #6366f1 100%);
       box-shadow:
@@ -1266,12 +1637,34 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       transition: transform 0.12s ease;
     }
 
     .menu-newgame-btn:active { transform: scale(0.95); }
+
+    .menu-chest-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(253, 224, 71, 0.8);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.92));
+      color: #1e1b4b;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.42);
+      animation: chestBtnPulse 1.15s ease-in-out infinite alternate;
+    }
+
+    .menu-chest-btn:active { transform: scale(0.95); }
+
+    @keyframes chestBtnPulse {
+      from { box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); }
+      to   { box-shadow: 0 6px 24px rgba(253, 224, 71, 0.68); }
+    }
 
     .menu-grid {
       width: 100%;
@@ -1292,6 +1685,7 @@
       background: var(--panel);
       color: var(--text);
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: var(--shadow-card);
@@ -1356,6 +1750,7 @@
       font-size: 12px;
       font-weight: 900;
       cursor: pointer;
+      touch-action: manipulation;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: transform 0.12s ease;
@@ -1435,6 +1830,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .modal-close:active { transform: scale(0.92); }
@@ -1486,7 +1882,8 @@
     }
 
     html[data-theme="light"] .text-input,
-    html[data-theme="pastel"] .text-input {
+    html[data-theme="pastel"] .text-input,
+    html[data-theme="marble"] .text-input {
       background: rgba(255, 255, 255, 0.9);
     }
 
@@ -1511,6 +1908,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       white-space: nowrap;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
@@ -1561,11 +1959,12 @@
     }
 
     html[data-theme="light"] .inline-msg.ok,
-    html[data-theme="pastel"] .inline-msg.ok { color: #065f46; }
+    html[data-theme="pastel"] .inline-msg.ok,
+    html[data-theme="marble"] .inline-msg.ok { color: #065f46; }
     html[data-theme="light"] .inline-msg.error,
-    html[data-theme="pastel"] .inline-msg.error { color: #9f1239; }
+    html[data-theme="pastel"] .inline-msg.error,
+    html[data-theme="marble"] .inline-msg.error { color: #9f1239; }
 
-    /* Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -1587,6 +1986,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       white-space: nowrap;
     }
 
@@ -1724,6 +2124,64 @@
       transform: translateX(20px);
     }
 
+    /* Background Music Selector & Volume Control */
+    .music-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .music-btn:active { transform: scale(0.96); }
+    .music-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .music-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .music-vol-slider {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .music-vol-val {
+      min-width: 36px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .credits-text {
       text-align: center;
       font-size: 11px;
@@ -1767,6 +2225,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .adv-page-btn.active {
@@ -1795,6 +2254,7 @@
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .adv-lvl-btn.current {
@@ -1845,6 +2305,39 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+    }
+
+    .theme-preview-timber {
+      background:
+        repeating-linear-gradient(180deg, rgba(38, 18, 6, 0.44) 0px, rgba(38, 18, 6, 0.44) 1.5px, rgba(255, 226, 178, 0.14) 1.5px, rgba(255, 226, 178, 0.14) 2.5px, transparent 2.5px, transparent 18px),
+        repeating-radial-gradient(ellipse 110% 10px at 30% 45%, rgba(56, 26, 8, 0.22) 0px, rgba(56, 26, 8, 0.22) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(177deg, rgba(64, 32, 10, 0.16) 0px, rgba(255, 224, 170, 0.08) 3px, transparent 6px),
+        linear-gradient(145deg, #a67241 0%, #86542b 52%, #5c3618 100%) !important;
+      box-shadow: inset 0 1px 4px rgba(255, 232, 190, 0.25);
+    }
+
+    .theme-preview-marble {
+      background:
+        linear-gradient(126deg, transparent 20%, rgba(71, 85, 105, 0.26) 24%, transparent 29%, transparent 62%, rgba(51, 65, 85, 0.22) 66%, transparent 72%),
+        linear-gradient(148deg, transparent 42%, rgba(255, 255, 255, 0.78) 46%, transparent 52%),
+        linear-gradient(140deg, #f8fafc 0%, #e2e8f0 52%, #cbd5e1 100%) !important;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.85);
+    }
+
+    .theme-preview-glass {
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.16) 100%),
+        radial-gradient(circle at 22% 28%, rgba(34, 211, 238, 0.78) 0%, transparent 55%),
+        radial-gradient(circle at 80% 72%, rgba(244, 114, 182, 0.72) 0%, transparent 58%),
+        linear-gradient(140deg, #0f1f3d 0%, #1d1e4f 100%) !important;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.52);
+    }
+
+    .skin-preview-glass_block {
+      background:
+        radial-gradient(circle at 22% 30%, rgba(34, 211, 238, 0.36) 0%, transparent 60%),
+        radial-gradient(circle at 78% 72%, rgba(244, 114, 182, 0.36) 0%, transparent 60%),
+        rgba(15, 23, 42, 0.72) !important;
     }
 
     .shop-mini-blk {
@@ -1935,6 +2428,7 @@
       align-items: center;
       gap: 2px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .acc-quick-pill:active { transform: scale(0.96); }
@@ -1971,6 +2465,234 @@
     .acc-progress-row { display: flex; flex-direction: column; gap: 5px; }
     .acc-progress-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
 
+    /* Recent 10 Games Bar Chart */
+    .recent-chart-card {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .recent-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .recent-chart-legend {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .recent-chart {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+      align-items: end;
+      padding-top: 6px;
+    }
+
+    .recent-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-width: 0;
+    }
+
+    .recent-bar-val {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      max-width: 100%;
+    }
+
+    .recent-bar-val.is-record {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .recent-bar-track {
+      width: 100%;
+      height: 76px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .recent-bar-fill {
+      width: 100%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, #38bdf8 0%, #6366f1 100%);
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 4px;
+    }
+
+    .recent-bar-fill.is-record {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+    }
+
+    .recent-bar-col.selected .recent-bar-track {
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+
+    .recent-bar-mode {
+      font-size: 10px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .recent-chart-detail {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-muted);
+      min-height: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recent-empty {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    /* Milestone Chest Modal */
+    .chest-stage {
+      position: relative;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .chest-aura {
+      position: absolute;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.46) 0%, rgba(249, 115, 22, 0.16) 48%, transparent 72%);
+      animation: chestAuraPulse 1.4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes chestAuraPulse {
+      from { transform: scale(0.92); opacity: 0.72; }
+      to   { transform: scale(1.14); opacity: 1; }
+    }
+
+    .chest-ico {
+      position: relative;
+      z-index: 2;
+      font-size: 76px;
+      line-height: 1;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+      transition: transform 0.16s ease;
+    }
+
+    .chest-ico.crack-1 {
+      animation: chestShake1 0.34s ease;
+    }
+
+    .chest-ico.crack-2 {
+      animation: chestShake2 0.38s ease;
+    }
+
+    .chest-ico.opened {
+      animation: chestOpenBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes chestShake1 {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08) rotate(-8deg); }
+      55% { transform: scale(1.05) rotate(8deg); }
+      80% { transform: scale(1.02) rotate(-4deg); }
+    }
+
+    @keyframes chestShake2 {
+      0%, 100% { transform: scale(1.06) rotate(0deg); }
+      20% { transform: scale(1.16) rotate(-13deg); }
+      45% { transform: scale(1.14) rotate(13deg); }
+      70% { transform: scale(1.12) rotate(-9deg); }
+      90% { transform: scale(1.08) rotate(6deg); }
+    }
+
+    @keyframes chestOpenBurst {
+      0%   { transform: scale(0.75); }
+      55%  { transform: scale(1.28) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .chest-tap-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chest-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .chest-dot.hit {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      border-color: #fef08a;
+      transform: scale(1.2);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
+    }
+
+    .chest-rewards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chest-reward-chip {
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: var(--panel-solid);
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      animation: comboPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .emoji-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1987,6 +2709,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .emoji-btn.active {
@@ -2081,7 +2804,7 @@
       .score-hero-value { font-size: clamp(34px, 10vw, 44px); }
       .icon-btn { width: 34px; height: 34px; font-size: 15px; }
       .game-account-btn .avatar-ring { width: 38px; height: 38px; }
-      .tray-slot { height: 78px; }
+      .tray-slot { height: 78px; min-height: 78px; max-height: 78px; }
     }
 
     @media (max-width: 350px) {
@@ -2095,7 +2818,9 @@
       .best-pill { min-width: 70px; padding: 3px 10px; }
       .score-hero-value { font-size: 32px; }
       .mode-hud-pill,
-      .combo-badge { padding: 2px 8px; font-size: 10px; }
+      .combo-badge,
+      .fever-badge { padding: 2px 8px; font-size: 10px; }
+      .booster-hint { font-size: 10.5px; padding: 3px 8px; }
     }
 
     @media (max-height: 690px) {
@@ -2104,8 +2829,9 @@
       }
       .score-hero { margin-top: 2px; }
       .score-hero-value { font-size: 30px; }
-      .mode-hud { height: 22px; min-height: 22px; }
-      .tray-slot { height: 72px; }
+      .mode-hud { height: 22px; min-height: 22px; max-height: 22px; flex: 0 0 22px; }
+      .booster-hint { height: 32px; min-height: 32px; max-height: 32px; flex: 0 0 32px; font-size: 10.5px; padding: 3px 8px; }
+      .tray-slot { height: 72px; min-height: 72px; max-height: 72px; }
       .menu-center { gap: 11px; }
       .brand-emblem { width: 58px; height: 58px; }
       .menu-logo { font-size: 34px; }
@@ -2190,7 +2916,7 @@
     </main>
 
     <section class="booster-wrap">
-      <div id="booster-hint" class="booster-hint hidden"></div>
+      <div id="booster-hint" class="booster-hint" aria-live="polite"></div>
       <div id="tray" class="tray">
         <div class="tray-slot empty" data-slot="0"></div>
         <div class="tray-slot empty" data-slot="1"></div>
@@ -2253,6 +2979,7 @@
             <span class="menu-play-main"><span>▶</span><span id="menu-play-label">Грати</span></span>
             <span id="menu-play-sub" class="menu-play-sub">∞ Класика</span>
           </button>
+          <button type="button" id="menu-chest-btn" class="menu-chest-btn hidden">🎁 Скриня рівня</button>
           <button type="button" id="menu-newgame-btn" class="menu-newgame-btn hidden">↻ Почати нову гру</button>
         </div>
 
@@ -2377,6 +3104,21 @@
           </label>
         </div>
 
+        <div class="section-card">
+          <span id="lbl-music" class="field-label">🎵 Фонова музика</span>
+          <div id="music-mode-grid" class="music-grid">
+            <button type="button" class="music-btn" data-music="lofi">🌌 Lo-Fi Космос</button>
+            <button type="button" class="music-btn" data-music="retro">🕹️ Ретро 8-біт</button>
+            <button type="button" class="music-btn" data-music="acoustic">🎸 Тепла акустика</button>
+            <button type="button" class="music-btn" data-music="off">🔇 Вимкнено</button>
+          </div>
+          <div class="music-vol-row">
+            <span id="lbl-music-vol" style="font-size:11px;font-weight:800;color:var(--text-muted);white-space:nowrap;">Гучність</span>
+            <input type="range" id="music-vol-slider" class="music-vol-slider" min="0" max="100" step="5" value="45">
+            <span id="music-vol-val" class="music-vol-val">45%</span>
+          </div>
+        </div>
+
         <div class="setting-row">
           <span id="lbl-lang" class="setting-label">🌐 Мова</span>
           <div style="display:flex;gap:6px;">
@@ -2455,8 +3197,33 @@
           <span id="revive-coins-pill" class="reward-pill" style="color:var(--gold);"></span>
         </div>
         <div id="revive-warn" class="inline-msg error hidden"></div>
-        <button type="button" id="btn-revive-pay" class="btn gold full">Врятувати за 150 🪙</button>
-        <button type="button" id="btn-revive-decline" class="btn secondary full">Завершити гру</button>
+        <button type="button" id="btn-revive-pay" class="btn gold full"></button>
+        <button type="button" id="btn-revive-decline" class="btn secondary full"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milestone Chest Modal -->
+  <div id="chest-modal" class="modal-backdrop hidden">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 id="chest-title" class="modal-title">🎁 Скриня рівня</h2>
+        <button type="button" id="btn-chest-close" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="chest-subtitle" style="font-size:13px;font-weight:900;text-align:center;color:var(--gold);"></div>
+        <div id="chest-stage" class="chest-stage" role="button" tabindex="0" aria-label="Chest">
+          <div class="chest-aura"></div>
+          <div id="chest-ico" class="chest-ico">🎁</div>
+        </div>
+        <div id="chest-tap-dots" class="chest-tap-dots">
+          <span class="chest-dot"></span>
+          <span class="chest-dot"></span>
+          <span class="chest-dot"></span>
+        </div>
+        <div id="chest-hint" style="font-size:12px;font-weight:800;text-align:center;color:var(--text-muted);"></div>
+        <div id="chest-rewards" class="chest-rewards-grid hidden"></div>
+        <button type="button" id="btn-chest-claim" class="btn gold full hidden">Чудово!</button>
       </div>
     </div>
   </div>
@@ -2477,6 +3244,9 @@
           <span id="go-coins-pill" class="reward-pill" style="color:var(--gold);">+0 🪙</span>
         </div>
         <div id="go-level-card"></div>
+        <div id="go-chest-actions" class="hidden">
+          <button type="button" id="btn-go-open-chest" class="btn gold full">🎁 Відкрити скриню!</button>
+        </div>
         <div id="go-adv-actions" class="hidden">
           <button type="button" id="btn-next-level" class="btn success full">Наступний рівень →</button>
         </div>
@@ -2500,14 +3270,21 @@
       const BLITZ_START_SEC = 120;
       const REVIVE_COST = 150;
       const DEV_CODE = 'Ghost1725!@';
-
+      const FEVER_COMBO_REQ = 4;
+      const FEVER_MOVES_DURATION = 3;
+      const CHEST_INTERVAL = 5;
+      const MAX_RECENT_GAMES = 10;
       const STORAGE_GUEST_KEY = 'tetris_bb_guest_v2';
       const STORAGE_ACCOUNTS_KEY = 'tetris_bb_accounts_v2';
       const STORAGE_ACTIVE_ACC_KEY = 'tetris_bb_active_acc_v2';
       const STORAGE_LANG_KEY = 'tetris_bb_lang_v2';
       const STORAGE_SOUND_KEY = 'tetris_bb_sound_v2';
+      const STORAGE_MUSIC_KEY = 'tetris_bb_music_v2';
+      const STORAGE_MUSIC_VOL_KEY = 'tetris_bb_music_vol_v2';
+      const MUSIC_MODES = ['off', 'lofi', 'retro', 'acoustic'];
 
       const COLORS = ['cyan', 'blue', 'purple', 'pink', 'amber', 'green', 'red', 'orange'];
+
       const COLOR_HEX = {
         cyan: '#22d3ee',
         blue: '#60a5fa',
@@ -2521,7 +3298,9 @@
 
       const THEME_TOP_COLORS = {
         space: '#101638',
-        wood: '#3e2415',
+        timber: '#5e381c',
+        marble: '#e2e6ec',
+        glass: '#10203e',
         light: '#e8eefb',
         pastel: '#fce7f3',
         neon: '#070316'
@@ -2529,25 +3308,32 @@
 
       const THEME_BOTTOM_COLORS = {
         space: '#0d122d',
-        wood: '#26150c',
+        timber: '#331c0d',
+        marble: '#c8d0db',
+        glass: '#0b162d',
         light: '#dbe6fb',
         pastel: '#e0f2fe',
         neon: '#050210'
       };
 
       const THEMES = [
-        { id: 'space',  uk: 'Космос',  en: 'Space',  levelReq: 1,  price: 0,    bg: 'linear-gradient(135deg,#101638,#1a2150,#0d122d)' },
-        { id: 'wood',   uk: 'Дерево',  en: 'Wood',   levelReq: 10, price: 450,  bg: 'linear-gradient(135deg,#3e2415,#7c4727,#26150c)' },
-        { id: 'light',  uk: 'Світла',  en: 'Light',  levelReq: 18, price: 900,  bg: 'linear-gradient(135deg,#e8eefb,#ffffff,#c7d2fe)' },
-        { id: 'pastel', uk: 'Пастель', en: 'Pastel', levelReq: 26, price: 1500, bg: 'linear-gradient(135deg,#fce7f3,#ede9fe,#bae6fd)' },
-        { id: 'neon',   uk: 'Неон',    en: 'Neon',   levelReq: 35, price: 2200, bg: 'linear-gradient(135deg,#070316,#3b0764,#06b6d4)' }
+        { id: 'space',  uk: 'Космос',          en: 'Space',          levelReq: 1,  price: 0,    bg: 'linear-gradient(135deg,#101638,#1a2150,#0d122d)' },
+        { id: 'timber', uk: 'Дуб (текстура)',  en: 'Oak Timber',     levelReq: 4,  price: 200,  bg: 'linear-gradient(135deg,#a67241,#86542b,#5c3618)' },
+        { id: 'marble', uk: 'Мармур / Камінь', en: 'Marble / Stone', levelReq: 10, price: 450,  bg: 'linear-gradient(135deg,#f8fafc,#e2e8f0,#cbd5e1)' },
+        { id: 'glass',  uk: 'Матове скло',     en: 'Frosted Glass',  levelReq: 14, price: 750,  bg: 'linear-gradient(135deg,#0f1f3d,#2563eb,#ec4899)' },
+        { id: 'light',  uk: 'Світла',          en: 'Light',          levelReq: 18, price: 900,  bg: 'linear-gradient(135deg,#e8eefb,#ffffff,#c7d2fe)' },
+        { id: 'pastel', uk: 'Пастель',         en: 'Pastel',         levelReq: 26, price: 1500, bg: 'linear-gradient(135deg,#fce7f3,#ede9fe,#bae6fd)' },
+        { id: 'neon',   uk: 'Неон',            en: 'Neon',           levelReq: 35, price: 2200, bg: 'linear-gradient(135deg,#070316,#3b0764,#06b6d4)' }
       ];
 
       const SKINS = [
-        { id: 'glossy',       uk: 'Глянцеві',        en: 'Glossy',       levelReq: 1,  price: 0 },
-        { id: 'crystal',      uk: 'Кристали',        en: 'Crystal',      levelReq: 12, price: 600 },
-        { id: 'pixel',        uk: 'Піксельні 8-біт', en: 'Pixel 8-bit',  levelReq: 22, price: 1200 },
-        { id: 'neon_outline', uk: 'Неонові рамки',   en: 'Neon Outline', levelReq: 32, price: 2000 }
+        { id: 'glossy',       uk: 'Глянцеві',        en: 'Glossy',        levelReq: 1,  price: 0 },
+        { id: 'wood_block',   uk: "Дерев'яні",       en: 'Wooden',        levelReq: 4,  price: 250 },
+        { id: 'stone_block',  uk: "Кам'яні",         en: 'Stone',         levelReq: 10, price: 450 },
+        { id: 'crystal',      uk: 'Кристали',        en: 'Crystal',       levelReq: 12, price: 600 },
+        { id: 'glass_block',  uk: 'Матове скло',     en: 'Frosted Glass', levelReq: 14, price: 750 },
+        { id: 'pixel',        uk: 'Піксельні 8-біт', en: 'Pixel 8-bit',   levelReq: 22, price: 1200 },
+        { id: 'neon_outline', uk: 'Неонові рамки',   en: 'Neon Outline',  levelReq: 32, price: 2000 }
       ];
 
       const FRAMES = [
@@ -2744,6 +3530,12 @@
           quickLines: 'Ліній',
           settingsTitle: '⚙️ Налаштування',
           sound: '🔊 Звук',
+          musicLabel: '🎵 Фонова музика',
+          musicVolLabel: 'Гучність',
+          musicLofi: '🌌 Lo-Fi Космос',
+          musicRetro: '🕹️ Ретро 8-біт',
+          musicAcoustic: '🎸 Тепла акустика',
+          musicOff: '🔇 Вимкнено',
           lang: '🌐 Мова',
           saveTransfer: '💾 Перенесення збереження',
           copyCode: '📋 Скопіювати код',
@@ -2781,6 +3573,21 @@
           rainbowBlast: '🌈 РАЙДУЖНИЙ ВИБУХ!',
           iceCracked: '❄️ ЛІД РОЗБИТО!',
           timeBonus: (s) => `+${s}с`,
+          feverActivated: '🔥 ГАРЯЧКА ×2!',
+          feverBadge: (m) => `🔥 ×2 • ${m}`,
+          feverCoinBonus: (c) => `+${c} 🪙`,
+          toastChest: 'Скриня рівня!',
+          chestTitle: '🎁 Скриня рівня',
+          chestLevelSub: (lvl) => `Нагорода за ${lvl} рівень!`,
+          chestTapHint: (left) => left > 0 ? `Тапни по скрині ще ${left} раз(и)!` : 'Скриню відкрито!',
+          chestClaimBtn: 'Чудово!',
+          chestNextBtn: (n) => `Наступна скриня (${n}) →`,
+          chestMenuBtn: (lvl, count) => count > 1 ? `🎁 Скрині: ${count} (Lv. ${lvl})` : `🎁 Скриня Lv. ${lvl}`,
+          chestGoBtn: (lvl) => `🎁 Відкрити скриню (Lv. ${lvl})!`,
+          recentChartTitle: '📈 Останні 10 партій',
+          recentRecordLegend: '👑 Рекорд',
+          recentChartEmpty: 'Зіграй першу партію, щоб побачити графік результатів.',
+          recentDetailFmt: (idx, s, mode, isRec) => `#${idx} • ${mode} • ${s} очок${isRec ? ' • 👑 Рекорд' : ''}`,
           reviveTitle: '⚡ Другий шанс',
           reviveReasonBomb: '💣 Таймер бомби дійшов до 0!',
           reviveReasonOutMoves: 'Закінчилися ходи!',
@@ -2874,6 +3681,12 @@
           quickLines: 'Lines',
           settingsTitle: '⚙️ Settings',
           sound: '🔊 Sound',
+          musicLabel: '🎵 Background Music',
+          musicVolLabel: 'Volume',
+          musicLofi: '🌌 Lo-Fi Space',
+          musicRetro: '🕹️ Retro 8-bit',
+          musicAcoustic: '🎸 Warm Acoustic',
+          musicOff: '🔇 Off',
           lang: '🌐 Language',
           saveTransfer: '💾 Save Transfer',
           copyCode: '📋 Copy Code',
@@ -2911,6 +3724,21 @@
           rainbowBlast: '🌈 RAINBOW BLAST!',
           iceCracked: '❄️ ICE CRACKED!',
           timeBonus: (s) => `+${s}s`,
+          feverActivated: '🔥 FEVER ×2!',
+          feverBadge: (m) => `🔥 ×2 • ${m}`,
+          feverCoinBonus: (c) => `+${c} 🪙`,
+          toastChest: 'Milestone Chest!',
+          chestTitle: '🎁 Milestone Chest',
+          chestLevelSub: (lvl) => `Reward for Level ${lvl}!`,
+          chestTapHint: (left) => left > 0 ? `Tap the chest ${left} more time(s)!` : 'Chest opened!',
+          chestClaimBtn: 'Awesome!',
+          chestNextBtn: (n) => `Next chest (${n}) →`,
+          chestMenuBtn: (lvl, count) => count > 1 ? `🎁 Chests: ${count} (Lv. ${lvl})` : `🎁 Chest Lv. ${lvl}`,
+          chestGoBtn: (lvl) => `🎁 Open Chest (Lv. ${lvl})!`,
+          recentChartTitle: '📈 Last 10 Games',
+          recentRecordLegend: '👑 Record',
+          recentChartEmpty: 'Finish a game to see your score chart here.',
+          recentDetailFmt: (idx, s, mode, isRec) => `#${idx} • ${mode} • ${s} pts${isRec ? ' • 👑 Record' : ''}`,
           reviveTitle: '⚡ Second Chance',
           reviveReasonBomb: '💣 Bomb timer hit 0!',
           reviveReasonOutMoves: 'Out of moves!',
@@ -2959,6 +3787,11 @@
          =================================================================== */
       let lang = safeGetItem(STORAGE_LANG_KEY) === 'en' ? 'en' : 'uk';
       let soundEnabled = safeGetItem(STORAGE_SOUND_KEY) !== '0';
+      const savedMusicMode = safeGetItem(STORAGE_MUSIC_KEY);
+      let musicMode = MUSIC_MODES.includes(savedMusicMode) ? savedMusicMode : 'lofi';
+      const rawMusicVol = safeGetItem(STORAGE_MUSIC_VOL_KEY);
+      const savedMusicVol = rawMusicVol !== null && rawMusicVol !== '' ? Number(rawMusicVol) : NaN;
+      let musicVolume = Number.isFinite(savedMusicVol) && savedMusicVol >= 0 && savedMusicVol <= 1 ? savedMusicVol : 0.45;
       let accounts = [];
       let activeAccountId = safeGetItem(STORAGE_ACTIVE_ACC_KEY) || null;
       let saveData = null;
@@ -2979,6 +3812,8 @@
       let reviveUsed = false;
       let pendingLoseReason = null;
       let activeBooster = null;
+      let feverMoves = 0;
+      let chestModalState = null;
 
       // Blitz state
       let blitzTimeLeft = BLITZ_START_SEC;
@@ -3038,7 +3873,10 @@
           advStars: {},
           daily: null,
           devUnlocked: false,
-          activeRun: null
+          activeRun: null,
+          recentScores: [],
+          pendingChests: [],
+          claimedChests: []
         };
       }
 
@@ -3065,10 +3903,17 @@
         s.xp = Math.floor(safeNum(raw.xp, 0));
         s.coins = Math.floor(safeNum(raw.coins, 50));
         s.unlocked = Array.isArray(raw.unlocked) ? Array.from(new Set(raw.unlocked.filter((x) => typeof x === 'string'))) : [];
-        s.themesOwned = Array.isArray(raw.themesOwned) ? Array.from(new Set(['space', ...raw.themesOwned.filter((x) => THEMES.some((th) => th.id === x))])) : ['space'];
+
+        // Migrate legacy 'wood' theme cleanly into the single 'timber' oak texture theme
+        const rawThemes = Array.isArray(raw.themesOwned)
+          ? raw.themesOwned.map((x) => (x === 'wood' ? 'timber' : x))
+          : [];
+        s.themesOwned = Array.from(new Set(['space', ...rawThemes.filter((x) => THEMES.some((th) => th.id === x))]));
+        const rawSelectedTheme = raw.selectedTheme === 'wood' ? 'timber' : raw.selectedTheme;
+        s.selectedTheme = THEMES.some((th) => th.id === rawSelectedTheme) ? rawSelectedTheme : 'space';
+
         s.skinsOwned = Array.isArray(raw.skinsOwned) ? Array.from(new Set(['glossy', ...raw.skinsOwned.filter((x) => SKINS.some((sk) => sk.id === x))])) : ['glossy'];
         s.framesOwned = Array.isArray(raw.framesOwned) ? Array.from(new Set(['none', ...raw.framesOwned.filter((x) => FRAMES.some((fr) => fr.id === x))])) : ['none'];
-        s.selectedTheme = THEMES.some((th) => th.id === raw.selectedTheme) ? raw.selectedTheme : 'space';
         s.selectedSkin = SKINS.some((sk) => sk.id === raw.selectedSkin) ? raw.selectedSkin : 'glossy';
         s.selectedFrame = FRAMES.some((fr) => fr.id === raw.selectedFrame) ? raw.selectedFrame : 'none';
         const b = raw.boosters && typeof raw.boosters === 'object' ? raw.boosters : {};
@@ -3088,6 +3933,22 @@
         }
         s.daily = raw.daily && typeof raw.daily === 'object' && typeof raw.daily.date === 'string' && Array.isArray(raw.daily.quests) ? raw.daily : null;
         s.devUnlocked = Boolean(raw.devUnlocked);
+        s.recentScores = Array.isArray(raw.recentScores)
+          ? raw.recentScores
+              .filter((r) => r && typeof r === 'object' && Number.isFinite(Number(r.score)))
+              .map((r) => ({
+                score: Math.max(0, Math.floor(Number(r.score))),
+                mode: r.mode === 'blitz' || r.mode === 'adventure' ? r.mode : 'classic',
+                isRecord: Boolean(r.isRecord),
+                ts: safeNum(r.ts, Date.now())
+              }))
+              .slice(-MAX_RECENT_GAMES)
+          : [];
+        const cleanChestLvls = (arr) => Array.isArray(arr)
+          ? Array.from(new Set(arr.map((x) => Math.floor(Number(x))).filter((n) => n >= CHEST_INTERVAL && n % CHEST_INTERVAL === 0 && n <= 999))).sort((a, b) => a - b)
+          : [];
+        s.claimedChests = cleanChestLvls(raw.claimedChests);
+        s.pendingChests = cleanChestLvls(raw.pendingChests).filter((lvl) => !s.claimedChests.includes(lvl));
 
         if (s.xp === 0 && s.unlocked.length > 0) {
           let calc = 0;
@@ -3271,6 +4132,7 @@
       const menuPlayBtn = document.getElementById('menu-play-btn');
       const menuPlayLabel = document.getElementById('menu-play-label');
       const menuPlaySub = document.getElementById('menu-play-sub');
+      const menuChestBtn = document.getElementById('menu-chest-btn');
       const menuNewGameBtn = document.getElementById('menu-newgame-btn');
       const menuModesBtn = document.getElementById('menu-modes-btn');
       const menuModesTitle = document.getElementById('menu-modes-title');
@@ -3315,6 +4177,12 @@
       const settingsTitle = document.getElementById('settings-title');
       const lblSound = document.getElementById('lbl-sound');
       const toggleSoundEl = document.getElementById('toggle-sound');
+      const lblMusic = document.getElementById('lbl-music');
+      const musicModeGrid = document.getElementById('music-mode-grid');
+      const musicModeBtns = Array.from(musicModeGrid.querySelectorAll('.music-btn'));
+      const lblMusicVol = document.getElementById('lbl-music-vol');
+      const musicVolSlider = document.getElementById('music-vol-slider');
+      const musicVolVal = document.getElementById('music-vol-val');
       const lblLang = document.getElementById('lbl-lang');
       const btnLangUk = document.getElementById('btn-lang-uk');
       const btnLangEn = document.getElementById('btn-lang-en');
@@ -3352,6 +4220,18 @@
       const btnRevivePay = document.getElementById('btn-revive-pay');
       const btnReviveDecline = document.getElementById('btn-revive-decline');
 
+      // Milestone Chest modal
+      const chestModal = document.getElementById('chest-modal');
+      const chestTitleEl = document.getElementById('chest-title');
+      const btnChestClose = document.getElementById('btn-chest-close');
+      const chestSubtitleEl = document.getElementById('chest-subtitle');
+      const chestStageEl = document.getElementById('chest-stage');
+      const chestIcoEl = document.getElementById('chest-ico');
+      const chestTapDotsEl = document.getElementById('chest-tap-dots');
+      const chestHintEl = document.getElementById('chest-hint');
+      const chestRewardsEl = document.getElementById('chest-rewards');
+      const btnChestClaim = document.getElementById('btn-chest-claim');
+
       // Game Over modal
       const gameOverModal = document.getElementById('game-over-modal');
       const gameOverTitleEl = document.getElementById('game-over-title');
@@ -3361,6 +4241,8 @@
       const goXpPill = document.getElementById('go-xp-pill');
       const goCoinsPill = document.getElementById('go-coins-pill');
       const goLevelCard = document.getElementById('go-level-card');
+      const goChestActions = document.getElementById('go-chest-actions');
+      const btnGoOpenChest = document.getElementById('btn-go-open-chest');
       const goAdvActions = document.getElementById('go-adv-actions');
       const btnNextLevel = document.getElementById('btn-next-level');
       const btnGoRestart = document.getElementById('btn-go-restart');
@@ -3420,18 +4302,343 @@
       function playLevelUp()  { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.22, 'triangle', 0.08), i * 80)); }
       function playWin()      { [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => tone(f, 0.24, 'sine', 0.09), i * 75)); }
       function playGameOver() { [330, 294, 247, 196].forEach((f, i) => setTimeout(() => tone(f, 0.24, 'triangle', 0.08), i * 100)); }
+      function playFever()    { [440, 554, 659, 880, 1108].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'sawtooth', 0.045, f * 1.12), i * 48)); }
+      function playChestCrack(step) { tone(240 + step * 90, 0.12, 'triangle', 0.1, 140 + step * 50); }
+      function playChestOpen() {
+        [523, 659, 784, 988, 1046, 1318].forEach((f, i) => setTimeout(() => tone(f, 0.26, 'sine', 0.09), i * 65));
+      }
+
+      /* Procedural Background Music Engine (Web Audio API — zero external files) */
+      let musicGainNode = null;
+      let musicNoiseBuf = null;
+      let musicTimer = null;
+      let musicStep = 0;
+      let nextMusicNoteTime = 0;
+
+      const MUSIC_TRACK_TEMPOS = {
+        lofi: 0.405,     // ~74 BPM eighth-note grid
+        retro: 0.258,    // ~116 BPM eighth-note grid
+        acoustic: 0.34   // ~88 BPM eighth-note grid
+      };
+
+      const MUSIC_TRACKS = {
+        lofi: {
+          chords: [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [164.81, 196.00, 246.94, 293.66], // Em7
+            [146.83, 174.61, 220.00, 261.63], // Dm7
+            [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+          ],
+          lead: {
+            0: 659.25, 3: 523.25, 6: 587.33,
+            8: 659.25, 11: 783.99, 14: 587.33,
+            16: 523.25, 19: 440.00, 22: 523.25,
+            24: 493.88, 27: 392.00, 30: 493.88
+          }
+        },
+        retro: {
+          bass: [
+            110.00, 110.00, 164.81, 110.00, 110.00, 130.81, 146.83, 164.81, // Am
+            87.31,  87.31,  130.81, 87.31,  87.31,  110.00, 130.81, 146.83, // F
+            130.81, 130.81, 196.00, 130.81, 130.81, 164.81, 146.83, 130.81, // C
+            98.00,  98.00,  146.83, 98.00,  98.00,  123.47, 146.83, 164.81  // G
+          ],
+          arp: [
+            [220.00, 261.63, 329.63],
+            [174.61, 220.00, 261.63],
+            [261.63, 329.63, 392.00],
+            [196.00, 246.94, 293.66]
+          ],
+          lead: {
+            0: 440.00, 2: 523.25, 4: 659.25, 6: 587.33,
+            8: 523.25, 10: 440.00, 12: 523.25, 14: 349.23,
+            16: 392.00, 18: 523.25, 20: 659.25, 22: 783.99,
+            24: 698.46, 26: 587.33, 28: 493.88, 30: 587.33
+          }
+        },
+        acoustic: {
+          bars: [
+            { bass: 98.00,  notes: [196.00, 246.94, 293.66, 392.00, 293.66, 246.94, 329.63, 293.66] }, // G
+            { bass: 92.50,  notes: [185.00, 220.00, 293.66, 369.99, 293.66, 220.00, 293.66, 246.94] }, // D/F#
+            { bass: 82.41,  notes: [164.81, 246.94, 293.66, 392.00, 293.66, 246.94, 329.63, 246.94] }, // Em7
+            { bass: 130.81, notes: [196.00, 261.63, 293.66, 392.00, 293.66, 261.63, 329.63, 293.66] }  // Cadd9
+          ],
+          top: { 3: 587.33, 7: 493.88, 11: 587.33, 15: 440.00, 19: 587.33, 23: 493.88, 27: 659.25, 31: 587.33 }
+        }
+      };
+
+      function getMusicGainTarget() {
+        return Math.max(0.0001, musicVolume * 0.28);
+      }
+
+      function ensureMusicBus(ctx) {
+        if (!musicGainNode || musicGainNode.context !== ctx) {
+          musicGainNode = ctx.createGain();
+          musicGainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
+          musicGainNode.connect(ctx.destination);
+        }
+        return musicGainNode;
+      }
+
+      function getNoiseBuffer(ctx) {
+        if (musicNoiseBuf && musicNoiseBuf.sampleRate === ctx.sampleRate) return musicNoiseBuf;
+        const len = Math.floor(ctx.sampleRate * 0.12);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        musicNoiseBuf = buf;
+        return buf;
+      }
+
+      function scheduleTone(ctx, bus, freq, dur, type, gainVal, startTime, opt) {
+        if (!freq || freq <= 0 || dur <= 0) return;
+        try {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, startTime);
+          if (opt && opt.detune) osc.detune.setValueAtTime(opt.detune, startTime);
+
+          const atk = (opt && opt.attack) || 0.015;
+          g.gain.setValueAtTime(0.0001, startTime);
+          g.gain.linearRampToValueAtTime(gainVal, startTime + atk);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+          if (opt && opt.filterHz) {
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(opt.filterHz, startTime);
+            if (opt.filterEndHz) flt.frequency.exponentialRampToValueAtTime(Math.max(120, opt.filterEndHz), startTime + dur);
+            osc.connect(flt);
+            flt.connect(g);
+          } else {
+            osc.connect(g);
+          }
+          g.connect(bus);
+          osc.start(startTime);
+          osc.stop(startTime + dur + 0.03);
+        } catch (_) { /* ignore */ }
+      }
+
+      function scheduleSoftKick(ctx, bus, startTime, gainVal) {
+        try {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(112, startTime);
+          osc.frequency.exponentialRampToValueAtTime(42, startTime + 0.16);
+          g.gain.setValueAtTime(gainVal, startTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
+          osc.connect(g);
+          g.connect(bus);
+          osc.start(startTime);
+          osc.stop(startTime + 0.24);
+        } catch (_) { /* ignore */ }
+      }
+
+      function scheduleSoftHat(ctx, bus, startTime, gainVal, hpFreq) {
+        try {
+          const src = ctx.createBufferSource();
+          src.buffer = getNoiseBuffer(ctx);
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(hpFreq || 5200, startTime);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(gainVal, startTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.055);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(bus);
+          src.start(startTime);
+          src.stop(startTime + 0.07);
+        } catch (_) { /* ignore */ }
+      }
+
+      function scheduleAcousticPluck(ctx, bus, freq, dur, gainVal, startTime) {
+        scheduleTone(ctx, bus, freq, dur, 'triangle', gainVal, startTime, {
+          attack: 0.008,
+          filterHz: 1900,
+          filterEndHz: 460
+        });
+        scheduleTone(ctx, bus, freq * 2, dur * 0.45, 'sine', gainVal * 0.22, startTime, {
+          attack: 0.006
+        });
+      }
+
+      function scheduleMusicStep(ctx, bus, mode, step, time) {
+        const s = step % 32;
+        const barIdx = Math.floor(s / 8);
+        const beat = s % 8;
+
+        if (mode === 'lofi') {
+          const track = MUSIC_TRACKS.lofi;
+          if (beat === 0) {
+            const chord = track.chords[barIdx];
+            chord.forEach((f, i) => {
+              scheduleTone(ctx, bus, f, 3.05, 'triangle', 0.055, time + i * 0.02, {
+                attack: 0.24,
+                filterHz: 620,
+                detune: (i % 2 === 0 ? -4 : 4)
+              });
+            });
+          }
+          if (beat === 0 || beat === 5) scheduleSoftKick(ctx, bus, time, 0.14);
+          if (beat === 2 || beat === 6) scheduleSoftHat(ctx, bus, time, 0.032, 4600);
+          const leadNote = track.lead[s];
+          if (leadNote) {
+            scheduleTone(ctx, bus, leadNote, 1.35, 'sine', 0.058, time, {
+              attack: 0.035,
+              filterHz: 1450
+            });
+          }
+        } else if (mode === 'retro') {
+          const track = MUSIC_TRACKS.retro;
+          const bassNote = track.bass[s];
+          if (bassNote) {
+            scheduleTone(ctx, bus, bassNote, 0.2, 'triangle', 0.11, time, {
+              attack: 0.01,
+              filterHz: 680
+            });
+          }
+          const arpChord = track.arp[barIdx];
+          const arpNote = arpChord[s % arpChord.length] * 2;
+          scheduleTone(ctx, bus, arpNote, 0.14, 'square', 0.026, time, {
+            attack: 0.006,
+            filterHz: 1350
+          });
+          if (beat === 0 || beat === 4) scheduleSoftKick(ctx, bus, time, 0.1);
+          if (beat === 2 || beat === 6) scheduleSoftHat(ctx, bus, time, 0.025, 6500);
+          const leadNote = track.lead[s];
+          if (leadNote) {
+            scheduleTone(ctx, bus, leadNote, 0.38, 'square', 0.045, time, {
+              attack: 0.01,
+              filterHz: 1550
+            });
+          }
+        } else if (mode === 'acoustic') {
+          const track = MUSIC_TRACKS.acoustic;
+          const bar = track.bars[barIdx];
+          if (beat === 0 || beat === 4) {
+            scheduleAcousticPluck(ctx, bus, bar.bass, 1.25, 0.13, time);
+          }
+          const pluckNote = bar.notes[beat];
+          scheduleAcousticPluck(ctx, bus, pluckNote, 0.85, 0.085, time);
+          const topNote = track.top[s];
+          if (topNote) {
+            scheduleTone(ctx, bus, topNote, 0.72, 'sine', 0.055, time, {
+              attack: 0.008,
+              filterHz: 2400
+            });
+          }
+        }
+      }
+
+      function musicSchedulerTick() {
+        if (!soundEnabled || musicMode === 'off' || document.hidden || !audioCtx || audioCtx.state !== 'running') {
+          return;
+        }
+        const bus = ensureMusicBus(audioCtx);
+        const stepDur = MUSIC_TRACK_TEMPOS[musicMode] || 0.36;
+        if (nextMusicNoteTime < audioCtx.currentTime - 0.05) {
+          nextMusicNoteTime = audioCtx.currentTime + 0.04;
+        }
+        while (nextMusicNoteTime < audioCtx.currentTime + 0.14) {
+          scheduleMusicStep(audioCtx, bus, musicMode, musicStep, nextMusicNoteTime);
+          nextMusicNoteTime += stepDur;
+          musicStep = (musicStep + 1) % 32;
+        }
+      }
+
+      function stopMusic() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+        if (musicGainNode && audioCtx) {
+          try {
+            musicGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04);
+          } catch (_) { /* ignore */ }
+        }
+      }
+
+      function syncMusicPlayback() {
+        if (!soundEnabled || musicMode === 'off' || document.hidden) {
+          stopMusic();
+          return;
+        }
+        const ctx = ensureAudio();
+        if (!ctx || ctx.state !== 'running') return;
+        const bus = ensureMusicBus(ctx);
+        try {
+          bus.gain.setTargetAtTime(getMusicGainTarget(), ctx.currentTime, 0.08);
+        } catch (_) { /* ignore */ }
+        if (!musicTimer) {
+          nextMusicNoteTime = ctx.currentTime + 0.05;
+          musicSchedulerTick();
+          musicTimer = setInterval(musicSchedulerTick, 50);
+        }
+      }
+
+      function unlockAudioAndMusic() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        if (ctx.state === 'running') {
+          syncMusicPlayback();
+        } else if (typeof ctx.resume === 'function') {
+          ctx.resume().then(() => syncMusicPlayback()).catch(() => {});
+        }
+      }
+
+      function updateMusicUi() {
+        const tr = t();
+        lblMusic.textContent = tr.musicLabel;
+        lblMusicVol.textContent = tr.musicVolLabel;
+        const map = {
+          lofi: tr.musicLofi,
+          retro: tr.musicRetro,
+          acoustic: tr.musicAcoustic,
+          off: tr.musicOff
+        };
+        musicModeBtns.forEach((btn) => {
+          const m = btn.dataset.music;
+          btn.textContent = map[m] || m;
+          btn.classList.toggle('active', musicMode === m);
+        });
+        const pct = Math.round(musicVolume * 100);
+        musicVolSlider.value = String(pct);
+        musicVolVal.textContent = pct + '%';
+      }
+
+      function setMusicMode(mode) {
+        musicMode = MUSIC_MODES.includes(mode) ? mode : 'off';
+        safeSetItem(STORAGE_MUSIC_KEY, musicMode);
+        musicStep = 0;
+        if (audioCtx) nextMusicNoteTime = audioCtx.currentTime + 0.05;
+        updateMusicUi();
+        if (musicMode === 'off') {
+          stopMusic();
+        } else {
+          unlockAudioAndMusic();
+        }
+      }
 
       /* ===================================================================
-         5. PARTICLES, POPUPS, TOASTS & IOS PWA GENERATOR
+         5. PARTICLES, FX CANVAS, POPUPS & TOASTS
          =================================================================== */
       let particles = [];
       let fxRunning = false;
 
+      // Scales the full-viewport particle canvas cleanly to device pixel ratio
       function resizeFxCanvas() {
         if (!fxCanvas || !fxCtx) return;
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        fxCanvas.width = Math.floor(window.innerWidth * dpr);
-        fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fxCanvas.width = Math.floor(w * dpr);
+        fxCanvas.height = Math.floor(h * dpr);
+        fxCanvas.style.width = w + 'px';
+        fxCanvas.style.height = h + 'px';
         fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
@@ -3689,8 +4896,153 @@
           if (afterLvl > beforeLvl) {
             playLevelUp();
             enqueueToast('⭐', t().toastLvl, `${t().lvlWord} ${afterLvl}`);
+            enqueueMilestoneChests(beforeLvl, afterLvl);
           }
           updateMenuDots();
+        }
+      }
+
+      /* Milestone Chests (every 5 levels) */
+      function enqueueMilestoneChests(fromLvl, toLvl) {
+        if (toLvl <= fromLvl) return;
+        let added = false;
+        const firstMilestone = Math.floor(fromLvl / CHEST_INTERVAL) * CHEST_INTERVAL + CHEST_INTERVAL;
+        for (let lvl = firstMilestone; lvl <= toLvl; lvl += CHEST_INTERVAL) {
+          if (!saveData.claimedChests.includes(lvl) && !saveData.pendingChests.includes(lvl)) {
+            saveData.pendingChests.push(lvl);
+            added = true;
+            enqueueToast('🎁', t().toastChest, `${t().lvlWord} ${lvl}`);
+          }
+        }
+        if (added) {
+          saveData.pendingChests.sort((a, b) => a - b);
+          syncMenuIndicators();
+        }
+      }
+
+      function generateChestReward(lvl) {
+        const tierBonus = Math.floor(lvl / CHEST_INTERVAL);
+        const coins = 80 + tierBonus * 25 + Math.floor(Math.random() * 91);
+        const xp = 45 + tierBonus * 12 + Math.floor(Math.random() * 46);
+        const boosterPool = ['hammer', 'bomb', 'refresh'];
+        const b1 = boosterPool[Math.floor(Math.random() * boosterPool.length)];
+        const boosters = {};
+        boosters[b1] = (boosters[b1] || 0) + 1;
+        if (Math.random() < 0.65) {
+          const b2 = boosterPool[Math.floor(Math.random() * boosterPool.length)];
+          boosters[b2] = (boosters[b2] || 0) + 1;
+        }
+        return { coins, xp, boosters };
+      }
+
+      function syncChestModalView() {
+        if (!chestModalState) return;
+        const tr = t();
+        const { level, taps, opened } = chestModalState;
+        chestTitleEl.textContent = tr.chestTitle;
+        chestSubtitleEl.textContent = tr.chestLevelSub(level);
+        const dots = chestTapDotsEl.querySelectorAll('.chest-dot');
+        dots.forEach((d, idx) => d.classList.toggle('hit', idx < taps));
+
+        if (!opened) {
+          chestIcoEl.textContent = taps === 0 ? '🎁' : (taps === 1 ? '📦' : '✨');
+          chestHintEl.textContent = tr.chestTapHint(3 - taps);
+          chestRewardsEl.classList.add('hidden');
+          chestTapDotsEl.classList.remove('hidden');
+          btnChestClaim.classList.add('hidden');
+        } else {
+          chestIcoEl.textContent = '🎉';
+          chestHintEl.textContent = tr.chestTapHint(0);
+          chestTapDotsEl.classList.add('hidden');
+          chestRewardsEl.classList.remove('hidden');
+          btnChestClaim.classList.remove('hidden');
+          const remaining = saveData.pendingChests.length;
+          btnChestClaim.textContent = remaining > 0 ? tr.chestNextBtn(remaining) : tr.chestClaimBtn;
+        }
+      }
+
+      function openChestModal(lvl) {
+        const targetLvl = lvl || saveData.pendingChests[0];
+        if (!targetLvl) return;
+        chestModalState = { level: targetLvl, taps: 0, opened: false, reward: null };
+        chestIcoEl.className = 'chest-ico';
+        chestRewardsEl.innerHTML = '';
+        syncChestModalView();
+        openModal(chestModal);
+      }
+
+      function handleChestTap() {
+        if (!chestModalState || chestModalState.opened) return;
+        chestModalState.taps = Math.min(3, chestModalState.taps + 1);
+        const rect = chestStageEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        if (chestModalState.taps < 3) {
+          playChestCrack(chestModalState.taps);
+          spawnParticles(cx, cy, '#fbbf24', 10);
+          chestIcoEl.className = 'chest-ico';
+          void chestIcoEl.offsetWidth;
+          chestIcoEl.className = 'chest-ico crack-' + chestModalState.taps;
+          syncChestModalView();
+          return;
+        }
+
+        // Open chest on the 3rd tap and grant random reward bundle
+        chestModalState.opened = true;
+        const lvl = chestModalState.level;
+        const reward = generateChestReward(lvl);
+        chestModalState.reward = reward;
+
+        const beforeXp = saveData.xp;
+        const beforeLvl = getLevelInfo(beforeXp).level;
+        saveData.coins += reward.coins;
+        saveData.xp += reward.xp;
+        Object.keys(reward.boosters).forEach((k) => {
+          saveData.boosters[k] = (saveData.boosters[k] || 0) + reward.boosters[k];
+        });
+        saveData.pendingChests = saveData.pendingChests.filter((x) => x !== lvl);
+        if (!saveData.claimedChests.includes(lvl)) saveData.claimedChests.push(lvl);
+
+        const afterLvl = getLevelInfo(saveData.xp).level;
+        if (afterLvl > beforeLvl) {
+          enqueueMilestoneChests(beforeLvl, afterLvl);
+        }
+
+        persistSave();
+        updateHeaderStats();
+        syncMenuIndicators();
+        if (!gameOverModal.classList.contains('hidden')) {
+          renderLevelCardInto(goLevelCard, beforeXp, saveData.xp);
+          updateGoChestButton();
+        }
+
+        chestIcoEl.className = 'chest-ico opened';
+        playChestOpen();
+        spawnParticles(cx, cy, '#fde047', 22);
+        spawnParticles(cx, cy, '#f472b6', 16);
+        spawnParticles(cx, cy, '#38bdf8', 16);
+
+        const boosterIcons = { hammer: '🔨', bomb: '💣', refresh: '🔄' };
+        chestRewardsEl.innerHTML = `
+          <span class="chest-reward-chip" style="color:var(--gold);">🪙 +${reward.coins}</span>
+          <span class="chest-reward-chip" style="color:var(--accent);">⭐ +${reward.xp} XP</span>
+          ${Object.keys(reward.boosters).map((k) => {
+            const bMeta = BOOSTER_ITEMS.find((x) => x.id === k);
+            const nm = bMeta ? bMeta[lang] : k;
+            return `<span class="chest-reward-chip">${boosterIcons[k] || '🎁'} +${reward.boosters[k]} ${nm}</span>`;
+          }).join('')}
+        `;
+        syncChestModalView();
+      }
+
+      function updateGoChestButton() {
+        const pending = saveData.pendingChests || [];
+        if (pending.length > 0) {
+          btnGoOpenChest.textContent = t().chestGoBtn(pending[0]);
+          goChestActions.classList.remove('hidden');
+        } else {
+          goChestActions.classList.add('hidden');
         }
       }
 
@@ -3896,6 +5248,14 @@
         menuNewGameBtn.textContent = tr.newGame;
         menuNewGameBtn.classList.toggle('hidden', !canResume);
 
+        const pendingChests = saveData.pendingChests || [];
+        if (pendingChests.length > 0) {
+          menuChestBtn.textContent = tr.chestMenuBtn(pendingChests[0], pendingChests.length);
+          menuChestBtn.classList.remove('hidden');
+        } else {
+          menuChestBtn.classList.add('hidden');
+        }
+
         menuModesTitle.textContent = tr.menuModes;
         menuModesSub.textContent = `${shortMode} • ${advDone}/${TOTAL_ADV_LEVELS}`;
         menuShopTitle.textContent = tr.menuShop;
@@ -3966,6 +5326,7 @@
         settingsTitle.textContent = tr.settingsTitle;
 
         lblSound.textContent = tr.sound;
+        updateMusicUi();
         lblLang.textContent = tr.lang;
         lblSaveTransfer.textContent = tr.saveTransfer;
         btnExportCopy.textContent = tr.copyCode;
@@ -4092,6 +5453,12 @@
         const comboJustChanged = combo >= 2 && combo !== lastRenderedCombo;
         lastRenderedCombo = combo;
         const popCls = comboJustChanged ? ' pop' : '';
+        const isFever = feverMoves > 0;
+        const feverHtml = isFever ? `<span class="fever-badge">${tr.feverBadge(feverMoves)}</span>` : '';
+
+        if (boardFrameEl) {
+          boardFrameEl.classList.toggle('fever-active', isFever && gameActive && !gameEnded);
+        }
 
         if (gameMode === 'blitz') {
           const sec = Math.max(0, Math.ceil(blitzTimeLeft));
@@ -4099,7 +5466,7 @@
           const ss = String(sec % 60).padStart(2, '0');
           modeHudEl.innerHTML = `
             <span class="mode-hud-pill">⏱️ ${tr.modeBlitz}</span>
-            ${combo >= 2 ? `<span class="combo-badge${popCls}">COMBO x${combo}</span>` : ''}
+            ${feverHtml || (combo >= 2 ? `<span class="combo-badge${popCls}">COMBO x${combo}</span>` : '')}
             <span class="mode-hud-pill ${sec <= 20 ? 'urgent' : ''}">${mm}:${ss}</span>
           `;
         } else if (gameMode === 'adventure' && advConfig) {
@@ -4109,8 +5476,13 @@
           else goalText = `📏 ${advLinesCleared}/${advConfig.linesTarget}`;
           modeHudEl.innerHTML = `
             <span class="mode-hud-pill">🗺️ ${tr.lvlWord} ${advConfig.level}</span>
-            <span class="mode-hud-pill">${goalText}</span>
+            ${feverHtml || `<span class="mode-hud-pill">${goalText}</span>`}
             <span class="mode-hud-pill ${advMovesLeft <= 3 ? 'urgent' : ''}">${tr.movesWord}: ${advMovesLeft}</span>
+          `;
+        } else if (isFever) {
+          modeHudEl.innerHTML = `
+            ${feverHtml}
+            ${combo >= 2 ? `<span class="combo-badge${popCls}">x${combo}</span>` : ''}
           `;
         } else if (combo >= 2) {
           modeHudEl.innerHTML = `
@@ -4123,13 +5495,13 @@
       }
 
       function updateHeaderStats() {
-        const prevBoosterHintHidden = boosterHintEl.classList.contains('hidden');
-
         scoreValueEl.textContent = score;
         bestValueEl.textContent = gameMode === 'blitz' ? (saveData.blitzBest || 0) : saveData.bestScore;
 
         const lvl = getLevelInfo(saveData.xp);
-        xpStripLvl.textContent = `⭐ Lv. ${lvl.level}`;
+        const hasChest = (saveData.pendingChests || []).length > 0;
+        xpStrip.classList.toggle('has-chest', hasChest);
+        xpStripLvl.textContent = `${hasChest ? '🎁' : '⭐'} Lv. ${lvl.level}`;
         xpStripFill.style.width = lvl.pct + '%';
         xpStripTxt.textContent = `${lvl.current} / ${lvl.needed}`;
 
@@ -4146,20 +5518,16 @@
 
         if (activeBooster === 'hammer') {
           boosterHintEl.textContent = t().boosterHintHammer;
-          boosterHintEl.classList.remove('hidden');
+          boosterHintEl.classList.add('visible');
         } else if (activeBooster === 'bomb') {
           boosterHintEl.textContent = t().boosterHintBomb;
-          boosterHintEl.classList.remove('hidden');
+          boosterHintEl.classList.add('visible');
         } else {
-          boosterHintEl.classList.add('hidden');
+          boosterHintEl.classList.remove('visible');
         }
 
         updateModeHud();
         updateMenuDots();
-
-        if (prevBoosterHintHidden !== boosterHintEl.classList.contains('hidden')) {
-          requestAnimationFrame(() => resizeBoard(false));
-        }
       }
 
       /* ===================================================================
@@ -4428,6 +5796,8 @@
          11. GAMEPLAY: PLACE PIECE, CLEARS, BOOSTERS, REVIVE & AUTO-SAVE
          =================================================================== */
       function burstCells(coords) {
+        const isWoodSkin = saveData.selectedSkin === 'wood_block';
+        const isStoneSkin = saveData.selectedSkin === 'stone_block';
         coords.forEach(([r, c, color]) => {
           const cellEl = getCellEl(r, c);
           if (!cellEl) return;
@@ -4440,7 +5810,15 @@
           tile.style.height = rect.height + 'px';
           document.body.appendChild(tile);
           setTimeout(() => tile.remove(), 360);
-          spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, COLOR_HEX[color] || '#38bdf8', 6);
+          const particleColor = isWoodSkin
+            ? '#d49a5a'
+            : (isStoneSkin ? '#cbd5e1' : (COLOR_HEX[color] || '#38bdf8'));
+          spawnParticles(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            particleColor,
+            6
+          );
         });
       }
 
@@ -4450,6 +5828,13 @@
           if (!cellEl) return;
           const rect = cellEl.getBoundingClientRect();
           spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#bae6fd', 9);
+        });
+      }
+
+      function triggerBoardFlash() {
+        boardFrameEl.classList.remove('booster-flash');
+        requestAnimationFrame(() => {
+          boardFrameEl.classList.add('booster-flash');
         });
       }
 
@@ -4469,7 +5854,8 @@
         });
         trayPieces[idx] = null;
 
-        const placedPts = piece.cells.length;
+        const wasFever = feverMoves > 0;
+        const placedPts = piece.cells.length * (wasFever ? 2 : 1);
         score += placedPts;
         saveData.totalScore += placedPts;
         saveData.totalPieces += 1;
@@ -4496,6 +5882,7 @@
 
         const totalClearedLines = fullRows.length + fullCols.length;
         const boardRect = boardEl.getBoundingClientRect();
+        let triggeredNewFever = false;
 
         if (totalClearedLines > 0) {
           const toClear = new Map();
@@ -4574,6 +5961,7 @@
 
           const basePts = totalClearedLines * 100 + (totalClearedLines > 1 ? (totalClearedLines - 1) * 50 : 0) + rainbowBonusDestroyed * 25;
           let gainedPts = Math.round(basePts * (1 + (combo - 1) * 0.5));
+          if (wasFever) gainedPts *= 2;
 
           let allEmpty = true;
           for (let r = 0; r < GRID_SIZE; r++) {
@@ -4592,7 +5980,7 @@
           const cy = boardRect.top + boardRect.height / 2;
 
           if (allEmpty) {
-            gainedPts += 300;
+            gainedPts += wasFever ? 600 : 300;
             saveData.cleanBoards += 1;
             if (gameMode === 'blitz') bonusSec += 15;
             spawnPopup(cx, cy - 34, PRAISE_WORDS[lang].clean, 'praise');
@@ -4605,6 +5993,13 @@
             spawnPopup(cx, cy - 32, t().iceCracked, 'score-pop');
           }
 
+          // Bonus coins directly on clears during Fever Mode
+          if (wasFever) {
+            const feverBonusCoins = totalClearedLines * 6 + (combo >= FEVER_COMBO_REQ ? 4 : 0);
+            saveData.coins += feverBonusCoins;
+            spawnPopup(cx - 56, cy + 12, t().feverCoinBonus(feverBonusCoins), 'coin-pop');
+          }
+
           if (bonusSec > 0) {
             blitzTimeLeft += bonusSec;
             spawnPopup(cx + 58, cy + 8, t().timeBonus(bonusSec), 'time-pop');
@@ -4614,6 +6009,17 @@
           saveData.totalScore += gainedPts;
           spawnPopup(cx, cy, `+${gainedPts}`, 'score-pop');
 
+          if (combo >= FEVER_COMBO_REQ) {
+            if (!wasFever) triggeredNewFever = true;
+            feverMoves = FEVER_MOVES_DURATION;
+            if (triggeredNewFever) {
+              spawnPopup(cx, cy - 58, t().feverActivated, 'fever-pop');
+              playFever();
+            }
+          } else if (wasFever) {
+            feverMoves = Math.max(0, feverMoves - 1);
+          }
+
           if (totalClearedLines >= 2 || combo >= 3 || allEmpty || rainbowTriggered.length > 0) {
             boardFrameEl.classList.remove('shake');
             void boardFrameEl.offsetWidth;
@@ -4622,27 +6028,31 @@
           playClear(totalClearedLines, combo);
         } else {
           combo = 0;
-        }
-
-        // Countdown bomb timers AFTER line clears
-        let bombExploded = false;
-        const explodedCoords = [];
-        for (let r = 0; r < GRID_SIZE; r++) {
-          for (let c = 0; c < GRID_SIZE; c++) {
-            const cell = board[r][c];
-            if (cell && cell.bomb) {
-              cell.timer = Math.max(0, cell.timer - 1);
-              if (cell.timer <= 0) {
-                bombExploded = true;
-                explodedCoords.push([r, c]);
-              }
-            }
+          if (wasFever) {
+            feverMoves = Math.max(0, feverMoves - 1);
           }
         }
 
         if (score > saveData.bestScore) saveData.bestScore = score;
         if (gameMode === 'blitz' && score > (saveData.blitzBest || 0)) saveData.blitzBest = score;
         updateDailyProgress('score', score, true);
+
+        // Decrement active bomb timers on remaining blocks after each move
+        let bombExploded = false;
+        const explodedCoords = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            const cell = board[r][c];
+            if (cell && cell.bomb) {
+              cell.timer -= 1;
+              if (cell.timer <= 0) {
+                cell.timer = 0;
+                bombExploded = true;
+                explodedCoords.push([r, c]);
+              }
+            }
+          }
+        }
 
         scoreValueEl.classList.remove('bump');
         void scoreValueEl.offsetWidth;
@@ -4697,7 +6107,7 @@
         }
       }
 
-      /* Boosters: Hammer / Bomb targeting */
+      /* Boosters: Hammer / Bomb targeting (no screen shake or reflow jump) */
       function clearHoverTargets() {
         for (let r = 0; r < GRID_SIZE; r++) {
           for (let c = 0; c < GRID_SIZE; c++) {
@@ -4750,9 +6160,7 @@
           }
           if (list.length === 0) { playInvalid(); return; }
           burstCells(list);
-          boardFrameEl.classList.remove('shake');
-          void boardFrameEl.offsetWidth;
-          boardFrameEl.classList.add('shake');
+          triggerBoardFlash();
           saveData.boosters.bomb -= 1;
           playBoom();
         }
@@ -4789,6 +6197,7 @@
           gameMaxCombo,
           runStartBest,
           reviveUsed,
+          feverMoves,
           blitzTimeLeft,
           advLevelNum,
           advConfig: advConfig ? {
@@ -4848,6 +6257,7 @@
         gameMaxCombo = Math.floor(safeNum(r.gameMaxCombo, 0));
         runStartBest = Math.floor(safeNum(r.runStartBest, saveData.bestScore));
         reviveUsed = Boolean(r.reviveUsed);
+        feverMoves = Math.max(0, Math.min(FEVER_MOVES_DURATION, Math.floor(safeNum(r.feverMoves, 0))));
         pendingLoseReason = null;
 
         if (gameMode === 'adventure') {
@@ -5026,6 +6436,7 @@
         gameActive = true;
         gameEnded = false;
         reviveUsed = false;
+        feverMoves = 0;
         pendingLoseReason = null;
         activeBooster = null;
 
@@ -5040,9 +6451,11 @@
         gameEnded = true;
         gameActive = false;
         pendingLoseReason = null;
+        feverMoves = 0;
         closeModal(reviveModal);
         stopBlitzTimer();
         activeBooster = null;
+        if (boardFrameEl) boardFrameEl.classList.remove('fever-active');
         clearActiveRun();
 
         const beforeXp = saveData.xp;
@@ -5060,14 +6473,28 @@
           coinsGain += 25;
         }
 
+        // Record run in recent 10 games history for Account Statistics chart
+        if (score > 0 || gamePieces > 0) {
+          if (!Array.isArray(saveData.recentScores)) saveData.recentScores = [];
+          saveData.recentScores.push({
+            score,
+            mode: gameMode,
+            isRecord: isNewRecord,
+            ts: Date.now()
+          });
+          if (saveData.recentScores.length > MAX_RECENT_GAMES) {
+            saveData.recentScores = saveData.recentScores.slice(-MAX_RECENT_GAMES);
+          }
+        }
+
         const tr = t();
         advStarsRow.classList.add('hidden');
         goAdvActions.classList.add('hidden');
 
         if (gameMode === 'adventure' && advConfig) {
           if (reason === 'win') {
-            const ratio = advMovesLeft / Math.max(1, advConfig.maxMoves);
-            const stars = ratio >= 0.35 ? 3 : (ratio >= 0.15 ? 2 : 1);
+            const ratio = advConfig.maxMoves > 0 ? advMovesLeft / advConfig.maxMoves : 0;
+            const stars = ratio >= 0.4 ? 3 : (ratio >= 0.15 ? 2 : 1);
             const prevStars = saveData.advStars[advConfig.level] || 0;
             if (stars > prevStars) saveData.advStars[advConfig.level] = stars;
             if (advConfig.level >= saveData.advUnlocked && advConfig.level < TOTAL_ADV_LEVELS) {
@@ -5098,12 +6525,12 @@
         saveData.xp += xpGain;
         saveData.coins += coinsGain;
         checkAchievements();
-        persistSave();
-
         const afterLvl = getLevelInfo(saveData.xp).level;
         if (afterLvl > beforeLvl) {
           playLevelUp();
+          enqueueMilestoneChests(beforeLvl, afterLvl);
         }
+        persistSave();
 
         goScoreVal.textContent = score;
         newRecordBadge.textContent = tr.newRecord;
@@ -5111,6 +6538,7 @@
         goXpPill.textContent = `+${xpGain} XP`;
         goCoinsPill.textContent = `+${coinsGain} 🪙`;
         renderLevelCardInto(goLevelCard, beforeXp, saveData.xp);
+        updateGoChestButton();
 
         updateHeaderStats();
         syncMenuIndicators();
@@ -5130,6 +6558,7 @@
           !settingsModal.classList.contains('hidden') ||
           !confirmModal.classList.contains('hidden') ||
           !reviveModal.classList.contains('hidden') ||
+          !chestModal.classList.contains('hidden') ||
           !gameOverModal.classList.contains('hidden');
       }
 
@@ -5145,7 +6574,7 @@
       }
 
       function closeAllModals() {
-        [modesModal, shopModal, achModal, questsModal, accountModal, settingsModal, confirmModal, reviveModal, gameOverModal].forEach((m) => m.classList.add('hidden'));
+        [modesModal, shopModal, achModal, questsModal, accountModal, settingsModal, confirmModal, reviveModal, chestModal, gameOverModal].forEach((m) => m.classList.add('hidden'));
       }
 
       function showMainMenu() {
@@ -5153,6 +6582,7 @@
         stopBlitzTimer();
         closeAllModals();
         activeBooster = null;
+        if (boardFrameEl) boardFrameEl.classList.remove('fever-active');
         syncMenuIndicators();
         if (appEl) appEl.classList.add('menu-open');
         mainMenuEl.classList.remove('hidden');
@@ -5323,7 +6753,7 @@
             const card = document.createElement('div');
             card.className = 'shop-item' + (equipped ? ' equipped' : '');
             card.innerHTML = `
-              <div class="shop-preview" style="background:${th.bg};"></div>
+              <div class="shop-preview theme-preview-${th.id}" style="background:${th.bg};"></div>
               <div class="shop-item-name">${th[lang]}</div>
               <div class="shop-item-req">${unlocked ? (equipped ? '✓' : `Lv. ${th.levelReq}`) : tr.unlockLvlOrCoin(th.levelReq, th.price)}</div>
               <button type="button" class="btn sm full ${equipped ? 'success' : (unlocked ? '' : 'gold')}" ${!unlocked && saveData.coins < th.price ? 'disabled' : ''}>
@@ -5469,15 +6899,24 @@
           if (done && !q.claimed) {
             row.querySelector('button').addEventListener('click', () => {
               const beforeXp = saveData.xp;
+              const beforeLvl = getLevelInfo(beforeXp).level;
               q.claimed = true;
               saveData.coins += q.coins;
               saveData.xp += q.xp;
-              if (getLevelInfo(saveData.xp).level > getLevelInfo(beforeXp).level) playLevelUp();
-              else playWin();
+              const afterLvl = getLevelInfo(saveData.xp).level;
+              if (afterLvl > beforeLvl) {
+                playLevelUp();
+                enqueueMilestoneChests(beforeLvl, afterLvl);
+              } else {
+                playWin();
+              }
               persistSave();
               updateHeaderStats();
               syncMenuIndicators();
               renderQuestsModal();
+              if (afterLvl > beforeLvl && saveData.pendingChests.length > 0) {
+                openChestModal(saveData.pendingChests[0]);
+              }
             });
           }
           questsBody.appendChild(row);
@@ -5550,6 +6989,77 @@
           grid.appendChild(card);
         });
         container.appendChild(grid);
+
+        // Compact bar chart for the last 10 finished games
+        const chartCard = document.createElement('div');
+        chartCard.className = 'recent-chart-card';
+        const recent = Array.isArray(saveData.recentScores) ? saveData.recentScores.slice(-MAX_RECENT_GAMES) : [];
+
+        if (recent.length === 0) {
+          chartCard.innerHTML = `
+            <div class="recent-chart-head">
+              <span>${tr.recentChartTitle}</span>
+              <span class="recent-chart-legend">${tr.recentRecordLegend}</span>
+            </div>
+            <div class="recent-empty">${tr.recentChartEmpty}</div>
+          `;
+        } else {
+          const maxScore = Math.max(1, ...recent.map((r) => Number(r.score) || 0));
+          const compactScore = (val) => {
+            if (val >= 10000) return Math.round(val / 1000) + 'k';
+            if (val >= 1000) return (val / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+            return String(val);
+          };
+          const modeIcon = (m) => (m === 'blitz' ? '⏱' : (m === 'adventure' ? '🗺' : '∞'));
+          const modeName = (m) => (m === 'blitz' ? tr.modeBlitz : (m === 'adventure' ? tr.modeAdventure : tr.modeClassic));
+
+          chartCard.innerHTML = `
+            <div class="recent-chart-head">
+              <span>${tr.recentChartTitle}</span>
+              <span class="recent-chart-legend">${tr.recentRecordLegend}</span>
+            </div>
+            <div class="recent-chart"></div>
+            <div class="recent-chart-detail"></div>
+          `;
+
+          const chartEl = chartCard.querySelector('.recent-chart');
+          const detailEl = chartCard.querySelector('.recent-chart-detail');
+          const cols = [];
+
+          recent.forEach((entry, idx) => {
+            const val = Math.max(0, Math.floor(Number(entry.score) || 0));
+            const heightPct = val > 0 ? Math.max(10, Math.round((val / maxScore) * 100)) : 4;
+            const colBtn = document.createElement('button');
+            colBtn.type = 'button';
+            colBtn.className = 'recent-bar-col';
+            colBtn.innerHTML = `
+              <span class="recent-bar-val${entry.isRecord ? ' is-record' : ''}">${entry.isRecord ? '👑' : ''}${compactScore(val)}</span>
+              <div class="recent-bar-track">
+                <div class="recent-bar-fill${entry.isRecord ? ' is-record' : ''}" style="height:0%;"></div>
+              </div>
+              <span class="recent-bar-mode">${modeIcon(entry.mode)}</span>
+            `;
+            colBtn.addEventListener('click', () => {
+              playClick();
+              cols.forEach((x) => x.classList.remove('selected'));
+              colBtn.classList.add('selected');
+              detailEl.textContent = tr.recentDetailFmt(idx + 1, formatStatNum(val), modeName(entry.mode), entry.isRecord);
+            });
+            chartEl.appendChild(colBtn);
+            cols.push(colBtn);
+
+            setTimeout(() => {
+              const fill = colBtn.querySelector('.recent-bar-fill');
+              if (fill) fill.style.height = heightPct + '%';
+            }, 60 + idx * 35);
+          });
+
+          const lastIdx = recent.length - 1;
+          const lastEntry = recent[lastIdx];
+          cols[lastIdx].classList.add('selected');
+          detailEl.textContent = tr.recentDetailFmt(lastIdx + 1, formatStatNum(lastEntry.score), modeName(lastEntry.mode), lastEntry.isRecord);
+        }
+        container.appendChild(chartCard);
 
         const progCard = document.createElement('div');
         progCard.className = 'section-card';
@@ -5945,7 +7455,15 @@
         }
         btnHome.addEventListener('click', () => { playClick(); showMainMenu(); });
         btnAchievements.addEventListener('click', () => { playClick(); renderAchModal(); openModal(achModal); });
-        xpStrip.addEventListener('click', () => { playClick(); renderAchModal(); openModal(achModal); });
+        xpStrip.addEventListener('click', () => {
+          playClick();
+          if ((saveData.pendingChests || []).length > 0) {
+            openChestModal(saveData.pendingChests[0]);
+          } else {
+            renderAchModal();
+            openModal(achModal);
+          }
+        });
         btnSettings.addEventListener('click', () => {
           playClick();
           transferMsg.classList.add('hidden');
@@ -5970,6 +7488,12 @@
           if (gameMode === 'adventure') startMode('adventure', saveData.advUnlocked);
           else startMode(gameMode);
         });
+        menuChestBtn.addEventListener('click', () => {
+          playClick();
+          if ((saveData.pendingChests || []).length > 0) {
+            openChestModal(saveData.pendingChests[0]);
+          }
+        });
         menuProfileBtn.addEventListener('click', () => { playClick(); renderAccountModal(); openModal(accountModal); });
         menuModesBtn.addEventListener('click', () => { playClick(); renderModesModal(); openModal(modesModal); });
         menuShopBtn.addEventListener('click', () => { playClick(); renderShopModal(); openModal(shopModal); });
@@ -5993,10 +7517,10 @@
           });
         });
 
-        // Close modals on backdrop tap (except gameOver & revive)
+        // Close modals on backdrop tap (except gameOver, revive & unopened chest)
         document.querySelectorAll('.modal-backdrop').forEach((bd) => {
           bd.addEventListener('click', (e) => {
-            if (e.target === bd && bd !== gameOverModal && bd !== reviveModal) {
+            if (e.target === bd && bd !== gameOverModal && bd !== reviveModal && bd !== chestModal) {
               playClick();
               closeModal(bd);
             }
@@ -6008,7 +7532,29 @@
         toggleSoundEl.addEventListener('change', () => {
           soundEnabled = toggleSoundEl.checked;
           safeSetItem(STORAGE_SOUND_KEY, soundEnabled ? '1' : '0');
-          if (soundEnabled) playClick();
+          if (soundEnabled) {
+            playClick();
+            unlockAudioAndMusic();
+          } else {
+            stopMusic();
+          }
+        });
+        musicModeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playClick();
+            setMusicMode(btn.dataset.music);
+          });
+        });
+        musicVolSlider.addEventListener('input', () => {
+          const val = Math.max(0, Math.min(100, Number(musicVolSlider.value) || 0));
+          musicVolume = val / 100;
+          musicVolVal.textContent = val + '%';
+          safeSetItem(STORAGE_MUSIC_VOL_KEY, String(musicVolume));
+          if (musicGainNode && audioCtx && musicMode !== 'off' && soundEnabled) {
+            try {
+              musicGainNode.gain.setTargetAtTime(getMusicGainTarget(), audioCtx.currentTime, 0.04);
+            } catch (_) { /* ignore */ }
+          }
         });
         btnLangUk.addEventListener('click', () => {
           lang = 'uk';
@@ -6093,7 +7639,16 @@
             saveData = createDefaultSave();
             ensureDailyQuests();
             persistSave();
-            clearActiveRun();
+            gameActive = false;
+            gameEnded = false;
+            stopBlitzTimer();
+            score = 0;
+            combo = 0;
+            feverMoves = 0;
+            activeBooster = null;
+            board = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+            renderBoard();
+            refillTray();
             applyVisualCustomization();
             syncMenuIndicators();
             updateHeaderStats();
@@ -6104,7 +7659,11 @@
         });
 
         // Confirm modal buttons
-        btnConfirmCancel.addEventListener('click', () => { playClick(); confirmAction = null; closeModal(confirmModal); });
+        btnConfirmCancel.addEventListener('click', () => {
+          playClick();
+          confirmAction = null;
+          closeModal(confirmModal);
+        });
         btnConfirmYes.addEventListener('click', () => {
           playClick();
           const fn = confirmAction;
@@ -6114,25 +7673,85 @@
         });
 
         // Revive modal buttons
-        btnRevivePay.addEventListener('click', executeRevive);
+        btnRevivePay.addEventListener('click', () => {
+          executeRevive();
+        });
         btnReviveDecline.addEventListener('click', () => {
           playClick();
-          finishGame(pendingLoseReason || (gameMode === 'adventure' ? 'fail' : 'over'));
+          const reason = pendingLoseReason || (gameMode === 'adventure' ? 'fail' : 'over');
+          pendingLoseReason = null;
+          closeModal(reviveModal);
+          finishGame(reason);
         });
 
-        // Game Over modal buttons
-        btnNextLevel.addEventListener('click', () => { playClick(); startMode('adventure', Math.min(TOTAL_ADV_LEVELS, advLevelNum + 1)); });
-        btnGoRestart.addEventListener('click', () => { playClick(); startMode(gameMode, advLevelNum); });
-        btnGoHome.addEventListener('click', () => { playClick(); showMainMenu(); });
-        btnGoHomeX.addEventListener('click', () => { playClick(); showMainMenu(); });
+        // Milestone Chest modal buttons
+        chestStageEl.addEventListener('click', handleChestTap);
+        btnChestClaim.addEventListener('click', () => {
+          playClick();
+          if ((saveData.pendingChests || []).length > 0) {
+            openChestModal(saveData.pendingChests[0]);
+          } else {
+            chestModalState = null;
+            closeModal(chestModal);
+            updateGoChestButton();
+            syncMenuIndicators();
+          }
+        });
+        btnChestClose.addEventListener('click', () => {
+          playClick();
+          chestModalState = null;
+          closeModal(chestModal);
+          updateGoChestButton();
+          syncMenuIndicators();
+        });
+        btnGoOpenChest.addEventListener('click', () => {
+          playClick();
+          if ((saveData.pendingChests || []).length > 0) {
+            openChestModal(saveData.pendingChests[0]);
+          }
+        });
 
-        // Auto-save active game when minimizing app on iPhone or leaving page
+        // Game Over / Level Complete modal buttons
+        btnNextLevel.addEventListener('click', () => {
+          playClick();
+          if (advConfig && advConfig.level < TOTAL_ADV_LEVELS) {
+            startMode('adventure', advConfig.level + 1);
+          } else {
+            startMode('adventure', saveData.advUnlocked);
+          }
+        });
+        btnGoRestart.addEventListener('click', () => {
+          playClick();
+          if (gameMode === 'adventure') {
+            startMode('adventure', advLevelNum);
+          } else {
+            startMode(gameMode);
+          }
+        });
+        btnGoHome.addEventListener('click', () => {
+          playClick();
+          showMainMenu();
+        });
+        btnGoHomeX.addEventListener('click', () => {
+          playClick();
+          showMainMenu();
+        });
+
+        // Auto-save active game & pause/resume music when minimizing app on iPhone
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) saveActiveRun();
+          if (document.hidden) {
+            saveActiveRun();
+            stopMusic();
+          } else {
+            syncMusicPlayback();
+          }
         });
         window.addEventListener('pagehide', () => {
           saveActiveRun();
+          stopMusic();
         });
+        // Unlock Web Audio & start background music on first user gesture (required on iOS Safari)
+        window.addEventListener('pointerdown', unlockAudioAndMusic, { passive: true });
 
         // Resize & iOS pinch-zoom prevention
         window.addEventListener('resize', () => {
